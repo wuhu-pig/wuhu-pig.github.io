@@ -59,7 +59,7 @@
 <path d="M900 255 H974" class="phaseU"/><rect x="974" y="232" width="92" height="46" fill="#fff7f6" stroke="#c43b42" stroke-width="2" rx="7"/>
 <text x="1020" y="262" text-anchor="middle" class="t md" fill="#c43b42">Lᵤ</text><path d="M1066 255 L1195 385" class="phaseU"/>
 <path d="M900 365 H974" class="phaseV"/><rect x="974" y="342" width="92" height="46" fill="#f1f8fc" stroke="#2878b9" stroke-width="2" rx="7"/>
-<text x="1020" y="372" text-anchor="middle" class="t md" fill="#2878b9">Lᵥ</text><path d="M1066 365 H1195" class="phaseV"/>
+<text x="1020" y="372" text-anchor="middle" class="t md" fill="#2878b9">Lᵥ</text><path d="M1066 365 L1195 385" class="phaseV"/>
 <path d="M900 480 H974" class="phaseW"/><rect x="974" y="457" width="92" height="46" fill="#effaf6" stroke="#16866a" stroke-width="2" rx="7"/>
 <text x="1020" y="487" text-anchor="middle" class="t md" fill="#16866a">L𝓌</text><path d="M1066 480 L1195 385" class="phaseW"/>
 <circle cx="1195" cy="385" r="10" fill="#fff" stroke="#2878b9" stroke-width="4"/>
