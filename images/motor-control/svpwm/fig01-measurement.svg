@@ -65,8 +65,8 @@
 <circle cx="1195" cy="385" r="10" fill="#fff" stroke="#2878b9" stroke-width="4"/>
 <text x="1215" y="382" class="t md" fill="#2878b9">N</text><text x="1215" y="410" class="t sm" fill="#2878b9">星形中性点</text>
 <text x="928" y="550" class="t sm" fill="#64748b">N 通常位于电机内部，不一定引出</text>
-<path d="M1195 395 V535 M1165 535 H1225 M1173 547 H1217 M1182 559 H1208" stroke="#15803d" stroke-width="3" fill="none"/>
-<text x="1230" y="550" class="t sm" fill="#15803d">PE</text><text x="1230" y="574" class="t sm" fill="#64748b">机壳保护地</text>
+<path d="M1348 520 H1285 V545 M1255 545 H1315 M1263 557 H1307 M1272 569 H1298" stroke="#15803d" stroke-width="3" fill="none"/>
+<text x="1318" y="550" class="t sm" fill="#15803d">PE</text><text x="1318" y="574" class="t sm" fill="#64748b">机壳保护地</text>
 
 <!-- Measurement note, explicit nodes only; no misleading wire crossing -->
 <rect x="70" y="700" width="1260" height="86" rx="14" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
