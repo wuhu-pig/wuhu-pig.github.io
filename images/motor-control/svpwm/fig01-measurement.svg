@@ -1,105 +1,77 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
-<defs>
- <marker id="arrR" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="#c43b42"/></marker>
- <marker id="arrB" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="#2368c4"/></marker>
- <style>
- .t{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#243243}
- .small{font-size:19px}.mid{font-size:24px;font-weight:600}.big{font-size:34px;font-weight:700}
- .wire{stroke:#334155;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
- .bus{stroke:#26384b;stroke-width:6;fill:none}
- .q{fill:#f8fafc;stroke:#475569;stroke-width:3;rx:12}
- .qU{fill:#fff2f1;stroke:#c43b42;stroke-width:4;rx:12}
- .node{fill:#fff;stroke:#c43b42;stroke-width:5}
- .phase{stroke:#c43b42;stroke-width:5;fill:none;stroke-linecap:round}
- .neutral{stroke:#2877b9;stroke-width:4;fill:none}
- .muted{fill:#64748b}
- </style>
-</defs>
+<defs><style>
+.t{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#243243}.sm{font-size:18px}.md{font-size:23px;font-weight:600}.lg{font-size:32px;font-weight:700}
+.bus{stroke:#26384b;stroke-width:6;fill:none}.wire{stroke:#334155;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.phaseU{stroke:#c43b42;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.phaseV{stroke:#2878b9;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.phaseW{stroke:#16866a;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.q{fill:#f8fafc;stroke:#475569;stroke-width:3;rx:10}.qu{fill:#fff1f0;stroke:#c43b42;stroke-width:4;rx:10}
+.nodeU{fill:#fff;stroke:#c43b42;stroke-width:5}.nodeD{fill:#fff;stroke:#2368c4;stroke-width:5}
+.box{fill:#fff;stroke:#94a3b8;stroke-width:2;rx:14}
+</style></defs>
 <rect width="1400" height="820" fill="#f7f9fc"/>
-<text x="58" y="62" class="t big">SVPWM 马鞍波测量：到底接哪两个点？</text>
-<text x="60" y="100" class="t small muted">典型两电平三相电压源逆变器 · 以 U 相为例 · 使用隔离式差分探头</text>
+<text x="55" y="58" class="t lg">SVPWM 马鞍波测量：正确的两个探头连接点</text>
+<text x="58" y="92" class="t sm" fill="#64748b">典型两电平三相逆变器（六个 MOSFET）＋ 星形电机 · 以 U 相为例</text>
 
-<!-- DC bus -->
-<path d="M130 170 H850" class="bus"/><path d="M130 625 H850" class="bus"/>
-<text x="64" y="178" class="t mid" fill="#c43b42">DC+</text>
-<text x="64" y="633" class="t mid" fill="#2368c4">DC−</text>
-<path d="M130 170 V355 M130 445 V625" class="wire"/>
-<path d="M91 355 H169 M91 445 H169" stroke="#334155" stroke-width="7"/>
-<text x="45" y="405" class="t small">Cdc</text>
-<text x="45" y="430" class="t small muted">直流母线电容</text>
-<text x="180" y="150" class="t small muted">直流母线正极</text>
-<text x="180" y="660" class="t small muted">直流母线负极（电容负端）</text>
+<!-- DC link rails and capacitor -->
+<path d="M120 165 H835" class="bus"/><path d="M120 625 H835" class="bus"/>
+<text x="48" y="173" class="t md" fill="#c43b42">DC+</text><text x="48" y="634" class="t md" fill="#2368c4">DC−</text>
+<path d="M120 165 V350 M120 440 V625" class="wire"/>
+<path d="M80 350 H160 M80 440 H160" stroke="#334155" stroke-width="7"/>
+<text x="43" y="398" class="t md">Cdc</text><text x="43" y="423" class="t sm" fill="#64748b">母线电容</text>
+<text x="172" y="145" class="t sm" fill="#64748b">直流母线正极</text>
+<text x="172" y="664" class="t sm" fill="#64748b">直流母线负极（电容负端）</text>
 
-<!-- U leg -->
-<path d="M340 170 V235" class="wire"/>
-<rect x="285" y="235" width="110" height="88" class="qU"/>
-<text x="340" y="272" text-anchor="middle" class="t mid">Q1</text><text x="340" y="300" text-anchor="middle" class="t small">U 上管</text>
-<path d="M340 323 V382" class="phase"/>
-<circle cx="340" cy="382" r="10" class="node"/>
-<path d="M340 382 V430" class="phase"/>
-<rect x="285" y="430" width="110" height="88" class="qU"/>
-<text x="340" y="468" text-anchor="middle" class="t mid">Q2</text><text x="340" y="496" text-anchor="middle" class="t small">U 下管</text>
-<path d="M340 518 V625" class="wire"/>
-<text x="340" y="212" text-anchor="middle" class="t small">D/S</text>
-<text x="340" y="415" text-anchor="middle" class="t small" fill="#c43b42">U 相桥臂中点</text>
-<path d="M350 382 H875" class="phase"/>
-<text x="560" y="365" class="t mid" fill="#c43b42">U 相输出端</text>
-<text x="560" y="397" class="t small muted">同时连接电机 U 绕组端子</text>
+<!-- U bridge leg -->
+<path d="M330 165 V226" class="wire"/><rect x="275" y="226" width="110" height="82" class="qu"/>
+<text x="330" y="260" text-anchor="middle" class="t md">Q1</text><text x="330" y="288" text-anchor="middle" class="t sm">U 上管</text>
+<path d="M330 308 V378" class="phaseU"/><circle cx="330" cy="378" r="10" class="nodeU"/>
+<path d="M330 378 V432" class="phaseU"/><rect x="275" y="432" width="110" height="82" class="qu"/>
+<text x="330" y="466" text-anchor="middle" class="t md">Q2</text><text x="330" y="494" text-anchor="middle" class="t sm">U 下管</text>
+<path d="M330 514 V625" class="wire"/>
+<text x="330" y="204" text-anchor="middle" class="t sm" fill="#64748b">上管接 DC+</text>
+<text x="330" y="410" text-anchor="middle" class="t sm" fill="#c43b42">① U 相桥臂中点</text>
+<!-- U output route distinct from V/W -->
+<path d="M340 378 V255 H900" class="phaseU"/>
+<text x="612" y="238" class="t md" fill="#c43b42">U 相输出 / 电机 U 端子</text>
 
-<!-- V leg -->
-<path d="M555 170 V235" class="wire"/>
-<rect x="500" y="235" width="110" height="88" class="q"/>
-<text x="555" y="272" text-anchor="middle" class="t mid">Q3</text><text x="555" y="300" text-anchor="middle" class="t small">V 上管</text>
-<path d="M555 323 V430" class="wire"/>
-<rect x="500" y="430" width="110" height="88" class="q"/>
-<text x="555" y="468" text-anchor="middle" class="t mid">Q4</text><text x="555" y="496" text-anchor="middle" class="t small">V 下管</text>
-<path d="M555 518 V625" class="wire"/>
-<path d="M565 382 H875" class="wire"/>
-<text x="635" y="365" class="t mid">V 相输出</text>
+<!-- V bridge leg -->
+<path d="M555 165 V226" class="wire"/><rect x="500" y="226" width="110" height="82" class="q"/>
+<text x="555" y="260" text-anchor="middle" class="t md">Q3</text><text x="555" y="288" text-anchor="middle" class="t sm">V 上管</text>
+<path d="M555 308 V378" class="wire"/><circle cx="555" cy="378" r="7" fill="#fff" stroke="#2878b9" stroke-width="4"/>
+<path d="M555 378 V432" class="wire"/><rect x="500" y="432" width="110" height="82" class="q"/>
+<text x="555" y="466" text-anchor="middle" class="t md">Q4</text><text x="555" y="494" text-anchor="middle" class="t sm">V 下管</text>
+<path d="M555 514 V625" class="wire"/>
+<path d="M565 378 V365 H900" class="phaseV"/><text x="740" y="350" class="t md" fill="#2878b9">V 相输出</text>
 
-<!-- W leg -->
-<path d="M770 170 V235" class="wire"/>
-<rect x="715" y="235" width="110" height="88" class="q"/>
-<text x="770" y="272" text-anchor="middle" class="t mid">Q5</text><text x="770" y="300" text-anchor="middle" class="t small">W 上管</text>
-<path d="M770 323 V430" class="wire"/>
-<rect x="715" y="430" width="110" height="88" class="q"/>
-<text x="770" y="468" text-anchor="middle" class="t mid">Q6</text><text x="770" y="496" text-anchor="middle" class="t small">W 下管</text>
-<path d="M770 518 V625" class="wire"/>
-<path d="M780 382 H875" class="wire"/>
-<text x="790" y="410" class="t mid">W 相输出</text>
+<!-- W bridge leg -->
+<path d="M780 165 V226" class="wire"/><rect x="725" y="226" width="110" height="82" class="q"/>
+<text x="780" y="260" text-anchor="middle" class="t md">Q5</text><text x="780" y="288" text-anchor="middle" class="t sm">W 上管</text>
+<path d="M780 308 V378" class="wire"/><circle cx="780" cy="378" r="7" fill="#fff" stroke="#16866a" stroke-width="4"/>
+<path d="M780 378 V432" class="wire"/><rect x="725" y="432" width="110" height="82" class="q"/>
+<text x="780" y="466" text-anchor="middle" class="t md">Q6</text><text x="780" y="494" text-anchor="middle" class="t sm">W 下管</text>
+<path d="M780 514 V625" class="wire"/>
+<path d="M790 378 V480 H900" class="phaseW"/><text x="740" y="510" class="t md" fill="#16866a">W 相输出</text>
 
-<!-- Motor windings/star point -->
-<rect x="895" y="220" width="450" height="390" fill="#ffffff" stroke="#94a3b8" stroke-width="2" rx="18"/>
-<text x="920" y="255" class="t mid">三相电机（星形连接示意）</text>
-<path d="M875 382 H955" class="phase"/>
-<path d="M955 382 L985 350 L1015 414 L1045 350 L1075 414 L1105 382 H1210" stroke="#c43b42" stroke-width="4" fill="none"/>
-<text x="985" y="330" class="t small" fill="#c43b42">U 绕组</text>
-<path d="M875 382 H955" class="wire" opacity=".0"/>
-<path d="M875 382 H920 V460 H955" class="wire"/>
-<path d="M955 460 L985 430 L1015 490 L1045 430 L1075 490 L1105 460 H1210" stroke="#334155" stroke-width="4" fill="none"/>
-<text x="985" y="520" class="t small">V 绕组（示意）</text>
-<path d="M875 382 H900 V560 H955" class="wire" opacity=".0"/>
-<path d="M875 382 H910 V560 H955" class="wire" opacity=".0"/>
-<path d="M1210 382 V460" class="neutral"/>
-<path d="M1210 460 V560" class="neutral" opacity=".0"/>
-<circle cx="1210" cy="382" r="8" fill="#fff" stroke="#2877b9" stroke-width="4"/>
-<text x="1230" y="390" class="t mid" fill="#2877b9">N</text>
-<text x="1230" y="418" class="t small" fill="#2877b9">电机中性点</text>
-<text x="925" y="585" class="t small muted">N 通常封装在电机内部，不一定引出</text>
-<path d="M1210 560 V582 M1180 582 H1240 M1188 594 H1232 M1197 606 H1223" stroke="#15803d" stroke-width="3" fill="none"/>
-<text x="1250" y="594" class="t small" fill="#15803d">PE / 机壳</text>
-<text x="1250" y="620" class="t small muted">不默认等于 DC−</text>
+<!-- Motor three separate phase windings -->
+<rect x="900" y="190" width="450" height="420" class="box"/>
+<text x="928" y="224" class="t md">三相电机（Y 形绕组）</text>
+<path d="M900 255 H974" class="phaseU"/><rect x="974" y="232" width="92" height="46" fill="#fff7f6" stroke="#c43b42" stroke-width="2" rx="7"/>
+<text x="1020" y="262" text-anchor="middle" class="t md" fill="#c43b42">Lᵤ</text><path d="M1066 255 L1195 385" class="phaseU"/>
+<path d="M900 365 H974" class="phaseV"/><rect x="974" y="342" width="92" height="46" fill="#f1f8fc" stroke="#2878b9" stroke-width="2" rx="7"/>
+<text x="1020" y="372" text-anchor="middle" class="t md" fill="#2878b9">Lᵥ</text><path d="M1066 365 H1195" class="phaseV"/>
+<path d="M900 480 H974" class="phaseW"/><rect x="974" y="457" width="92" height="46" fill="#effaf6" stroke="#16866a" stroke-width="2" rx="7"/>
+<text x="1020" y="487" text-anchor="middle" class="t md" fill="#16866a">L𝓌</text><path d="M1066 480 L1195 385" class="phaseW"/>
+<circle cx="1195" cy="385" r="10" fill="#fff" stroke="#2878b9" stroke-width="4"/>
+<text x="1215" y="382" class="t md" fill="#2878b9">N</text><text x="1215" y="410" class="t sm" fill="#2878b9">星形中性点</text>
+<text x="928" y="550" class="t sm" fill="#64748b">N 通常位于电机内部，不一定引出</text>
+<path d="M1195 395 V535 M1165 535 H1225 M1173 547 H1217 M1182 559 H1208" stroke="#15803d" stroke-width="3" fill="none"/>
+<text x="1230" y="550" class="t sm" fill="#15803d">PE</text><text x="1230" y="574" class="t sm" fill="#64748b">机壳保护地</text>
 
-<!-- Differential probe -->
-<rect x="885" y="95" width="435" height="105" rx="16" fill="#fff" stroke="#64748b" stroke-width="2"/>
-<text x="910" y="128" class="t mid">隔离式差分探头</text>
-<path d="M910 153 H1030" stroke="#c43b42" stroke-width="6"/>
-<text x="1045" y="160" class="t mid" fill="#c43b42">CH+</text>
-<path d="M910 180 H1030" stroke="#2368c4" stroke-width="6"/>
-<text x="1045" y="187" class="t mid" fill="#2368c4">CH−</text>
-<path d="M910 153 H870 V382 H350" stroke="#c43b42" stroke-width="3" fill="none" stroke-dasharray="10 8" marker-end="url(#arrR)"/>
-<path d="M910 180 H865 V690 H130 V625" stroke="#2368c4" stroke-width="3" fill="none" stroke-dasharray="10 8" marker-end="url(#arrB)"/>
-<text x="68" y="720" class="t mid" fill="#c43b42">CH+：U 相上下管中点</text>
-<text x="68" y="755" class="t mid" fill="#2368c4">CH−：Cdc 负极 = DC−</text>
-<text x="650" y="755" class="t small muted">测量量：V(U 相桥臂中点) − V(DC−)</text>
+<!-- Measurement note, explicit nodes only; no misleading wire crossing -->
+<rect x="70" y="700" width="1260" height="86" rx="14" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="104" cy="729" r="9" class="nodeU"/><text x="128" y="737" class="t md" fill="#c43b42">差分探头 CH+ → ① U 相上、下管连接中点（U 相输出端）</text>
+<circle cx="104" cy="766" r="9" class="nodeD"/><text x="128" y="774" class="t md" fill="#2368c4">差分探头 CH− → ② Cdc 负极 DC−（直流母线负端）</text>
+<circle cx="120" cy="625" r="10" class="nodeD"/>
+<text x="180" y="694" class="t sm" fill="#64748b">测量量：v_UO = V(U 相桥臂中点) − V(DC−)</text>
 </svg>
