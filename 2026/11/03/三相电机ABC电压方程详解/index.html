@@ -1,73 +1,159 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<link rel="canonical" href="https://wuhu-pig.github.io/2026/11/03/%E4%B8%89%E7%9B%B8%E7%94%B5%E6%9C%BAABC%E7%94%B5%E5%8E%8B%E6%96%B9%E7%A8%8B%E8%AF%A6%E8%A7%A3/">
-<meta property="og:type" content="article">
-<meta property="og:title" content="三相电机 ABC 电压方程详解：从磁链、电感到反电动势">
-<meta property="og:description" content="三相电机ABC相电压数学模型，从磁通、磁链、电感、反电动势推导到三相逐项电压与交互式时域波形。">
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="三相电机ABC相电压方程详解。修复机械转速与电角频率的图形对应，新增三相相电压逐项分解、互感、电压测量和交互式时间域波形，配有图解与自测。" />
-<title>ABC 三相相电压方程详解｜已校正转速与频率演示 · V2</title>
-<style>
-:root{--paper:#faf9f6;--surface:#fff;--ink:#1c2731;--muted:#5c6c78;--line:#e1e5e5;--primary:#155c70;--pale:#eaf4f4;--amber:#bd6d25;--blue:#337bbd;--green:#23916c;--red:#bb4b57;--shadow:0 8px 30px rgba(22,43,52,.055);--code:#edf3f4}
-[data-theme=dark]{--paper:#101a21;--surface:#18262e;--ink:#eaf0f1;--muted:#a6b9bd;--line:#32434c;--primary:#9ad8dc;--pale:#1b363d;--amber:#f1b775;--blue:#7abaff;--green:#75d6b3;--red:#ff9aa6;--shadow:0 8px 30px rgba(0,0,0,.18);--code:#20353e}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--primary)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}::selection{background:#aad6d5;color:#17282e}
-.layout{max-width:1460px;margin:auto;display:grid;grid-template-columns:246px minmax(0,960px);gap:50px;padding:0 46px 100px}.side{position:sticky;top:22px;align-self:start;max-height:calc(100vh - 44px);overflow:auto;padding:30px 0}.side .brand{font-size:13px;letter-spacing:.1em;font-weight:800;color:var(--primary);margin-bottom:16px}.side a{display:block;text-decoration:none;color:var(--muted);font-size:13px;padding:6px 10px;border-left:2px solid transparent;line-height:1.55}.side a:hover,.side a.active{color:var(--primary);background:var(--pale);border-color:var(--primary)}.side .tips{margin-top:28px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px}.main{min-width:0}.hero{padding:72px 0 44px;border-bottom:1px solid var(--line)}.eyebrow{font-size:12px;letter-spacing:.2em;font-weight:800;text-transform:uppercase;color:var(--primary)}h1{font-size:clamp(31px,4vw,53px);line-height:1.27;letter-spacing:-.035em;margin:14px 0 20px;font-weight:800}.lead{font-size:18px;color:var(--muted);max-width:780px}.meta{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 24px}.pill{border:1px solid var(--line);border-radius:30px;padding:4px 12px;font-size:12px;color:var(--muted)}.actionbar{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:7px 13px;font-size:13px}.btn:hover{border-color:var(--primary)}section{margin:62px 0;scroll-margin-top:24px}section h2{font-size:29px;letter-spacing:-.025em;line-height:1.35;margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid var(--line)}section h2 .num{font:800 13px/1 system-ui;color:var(--primary);letter-spacing:.08em;display:block;margin-bottom:11px}h3{font-size:20px;margin:32px 0 11px;line-height:1.4}h4{font-size:16px;margin:20px 0 6px}p{margin:13px 0}strong{font-weight:750}ul,ol{padding-left:23px}li{padding-left:3px;margin:7px 0}small,.small{font-size:13px;color:var(--muted)}.introbox{margin:28px 0;background:var(--pale);border-radius:16px;padding:27px 31px}.introbox .q{font-weight:800;font-size:19px;margin:0 0 12px}.concept{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:20px 0}.concept article{background:var(--surface);border:1px solid var(--line);padding:16px;border-radius:12px}.concept .symbol{font-size:28px;font-family:Georgia,serif;color:var(--primary);font-style:italic}.concept h4{margin:5px 0 4px}.concept p{font-size:13px;line-height:1.65;color:var(--muted);margin:0}.key{background:var(--surface);border-left:4px solid var(--primary);padding:16px 22px;margin:22px 0;border-radius:0 9px 9px 0;box-shadow:var(--shadow)}.key.warn{border-color:var(--amber)}.figure{background:var(--surface);border:1px solid var(--line);border-radius:15px;margin:25px 0;overflow:hidden}.figure svg{display:block;width:100%;height:auto;max-height:380px;padding:14px}.figcap{border-top:1px solid var(--line);padding:10px 16px;color:var(--muted);font-size:12px;line-height:1.7}.figure svg text{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}.figure .ink{fill:var(--ink)}.figure .subink{fill:var(--muted)}.figure .stroke{stroke:var(--ink)}.formula{font-family:Cambria,"Times New Roman",serif;font-size:clamp(18px,2.6vw,26px);text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:17px 12px;margin:23px 0;overflow-x:auto;white-space:nowrap;line-height:1.9}.formula.major{background:var(--pale);border-color:var(--primary);font-weight:600}.formula sub,.formula sup{font-size:.6em}.frac{display:inline-flex;vertical-align:middle;align-items:center;flex-direction:column;font-size:.86em;line-height:1.3;margin:0 4px}.frac>span:first-child{border-bottom:1.4px solid currentColor;padding:0 6px 3px}.frac>span:last-child{padding-top:3px}.eqrow{display:flex;gap:14px;flex-wrap:wrap}.eqrow>.formula{flex:1}.eqtext{font:16px/1.9 system-ui;vertical-align:middle}.colorR{color:var(--amber)}.colorL{color:var(--blue)}.colorE{color:var(--green)}.tablewrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface)}th,td{padding:12px 15px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}tr:last-child td{border:0}th{background:var(--pale);font-weight:750}td:first-child{white-space:nowrap}.mathblock{padding:15px 18px;background:var(--code);border-radius:9px;font-size:16px;line-height:1.8;overflow-x:auto;font-family:Cambria,"Times New Roman",serif;white-space:pre}.interactive{border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);border-radius:18px;margin:26px 0;padding:22px}.interactive .tag{color:var(--primary);font-size:12px;font-weight:800;letter-spacing:.14em}.interactive h3{margin:7px 0 8px}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:19px 0 12px}.control label{display:flex;justify-content:space-between;font-size:13px;gap:8px}.control label output{color:var(--primary);font-weight:750;font-variant-numeric:tabular-nums}.control input{width:100%;accent-color:var(--primary);cursor:pointer}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--pale);padding:13px 14px;border-radius:9px}.stat .v{font:700 20px/1.5 Cambria,serif}.stat .k{font-size:12px;color:var(--muted)}.chart{height:auto;display:block;width:100%;margin:15px auto}.chart text{font-size:11px;fill:var(--muted)}.chart line{stroke:var(--line);stroke-width:1}.chart .grid{stroke-dasharray:4 5}.graphlegend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:4px 0 0}.legenddot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.steps{counter-reset:step;list-style:none;padding:0}.steps li{position:relative;padding:10px 8px 10px 44px;border-left:2px solid var(--line);margin:0 0 0 13px}.steps li:before{counter-increment:step;content:counter(step);position:absolute;left:-14px;top:9px;background:var(--primary);color:var(--paper);border-radius:50%;width:26px;height:26px;text-align:center;font:700 13px/26px system-ui}.quiz details{background:var(--surface);border:1px solid var(--line);margin:10px 0;border-radius:9px;padding:13px 17px}.quiz summary{font-weight:650;cursor:pointer}.quiz details p{font-size:14px;margin-bottom:2px;color:var(--muted)}.memory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.memory>div{padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:10px}.memory b{display:block;color:var(--primary);margin-bottom:3px}.memory span{font-size:13px;color:var(--muted)}.foot{border-top:1px solid var(--line);padding:30px 0 55px;font-size:13px;color:var(--muted)}.foot a{overflow-wrap:anywhere}.muted{color:var(--muted)}.deflist{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;margin:22px 0}.deflist dt{font-weight:750;color:var(--primary)}.deflist dd{margin:0 0 11px}code{background:var(--code);padding:2px 5px;border-radius:4px;font-size:.92em} .source-list li{font-size:14px;margin-bottom:9px}.emphasis{font-size:18px;font-weight:750;color:var(--primary)}
-@media(max-width:1030px){.layout{display:block;max-width:820px;padding:0 20px 60px}.side{display:none}.hero{padding-top:44px}.concept{grid-template-columns:1fr 1fr}.controls{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){body{font-size:15px}.concept,.controls,.stats,.memory{grid-template-columns:1fr}.hero{padding-top:30px}h1{font-size:32px}.lead{font-size:16px}section{margin:42px 0}section h2{font-size:25px}.interactive{padding:15px}.introbox{padding:17px}.formula{font-size:19px}.deflist{grid-template-columns:1fr}.deflist dd{margin-top:-8px}}
-@media print{body{background:white;color:black;font-size:13px}.layout{display:block;padding:0}.side,.actionbar,.controls{display:none!important}.main{width:100%}.hero{padding:10px 0 20px}.figure,.interactive,.introbox,.formula,.key{box-shadow:none!important;break-inside:avoid}.chart{max-height:230px}section{margin:30px 0}h1{font-size:32px}h2{font-size:23px}a{color:#155c70}details{break-inside:avoid}details>p{display:block}}
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1"><title>三相电机 ABC 电压方程详解：从磁链、电感到反电动势 | Xin 的博客</title><noscript>开启JavaScript才能访问本站哦~</noscript><link rel="icon" href="https://github.com/wuhu-pig.png"><link rel="stylesheet" href="/css/index.css?v=4.0.0"><link rel="canonical" href="https://wuhu-pig.github.io/2026/11/03/%E4%B8%89%E7%9B%B8%E7%94%B5%E6%9C%BAABC%E7%94%B5%E5%8E%8B%E6%96%B9%E7%A8%8B%E8%AF%A6%E8%A7%A3/"><link rel="stylesheet" href="/pluginsSrc/@fortawesome/fontawesome-free/css/all.min.css?v=7.3.0"><!-- Feature-specific CSS--><!-- aplayer--><!-- swiper--><!-- fancybox ui--><!-- katex--><!-- Open Graph--><meta name="description" content="从磁通、磁链、电感和反电动势出发，推导三相 ABC 相电压方程，并通过交互图表观察转速与电压分量的关系。"><!-- pwa--><meta name="apple-mobile-web-app-capable" content="Xin 的博客"><meta name="theme-color" content="var(--efu-main)"><meta name="apple-mobile-web-app-status-bar-style" content="var(--efu-main)"><link rel="bookmark" href="https://github.com/wuhu-pig.png"><link rel="apple-touch-icon" href="https://github.com/wuhu-pig.png" sizes="180x180"><script>console.log(' %c Solitude %c ' + '4.0.0' + ' %c https://github.com/everfu/hexo-theme-solitude',
+    'background:#35495e ; padding: 1px; border-radius: 3px 0 0 3px;  color: #fff',
+    'background:#ff9a9a ; padding: 1px; border-radius: 0 3px 3px 0;  color: #fff',
+    'background:unset ; padding: 1px; border-radius: 0 3px 3px 0;  color: #fff')
+</script><script>(()=>{
+        const parseConfig = (id) => {
+            const element = document.getElementById(id)
+            if (!element) return {}
+            try {
+                return JSON.parse(element.content?.textContent || element.textContent || '{}')
+            } catch (error) {
+                console.error('Invalid Solitude config:', error)
+                return {}
+            }
+        }
+        const saveToLocal = {
+            set: function setWithExpiry(key, value, ttl) {
+                if (ttl === 0)
+                    return
+                const now = new Date()
+                const expiryDay = ttl * 86400000
+                const item = {
+                    value: value,
+                    expiry: now.getTime() + expiryDay
+                }
+                localStorage.setItem(key, JSON.stringify(item))
+            },
+            get: function getWithExpiry(key) {
+                const itemStr = localStorage.getItem(key)
 
-/* V2 专项增强 */
-.hero-note{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:18px 21px;margin:20px 0}
-.equation-stack{display:grid;gap:9px}
-.equation-stack>div{padding:11px 15px;background:var(--surface);border-radius:9px;border-left:5px solid var(--amber);font-family:Cambria,"Times New Roman",serif;font-size:clamp(17px,2.5vw,25px);overflow-x:auto;white-space:nowrap}
-.equation-stack>div:nth-child(2){border-color:var(--blue)}.equation-stack>div:nth-child(3){border-color:var(--green)}
-.a-term{color:var(--amber)}.b-term{color:var(--blue)}.c-term{color:var(--green)}
-.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.split>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
-.kicker{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--primary)}
-.tabset{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}.tabset button{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 14px;font-size:13px}
-.tabset button[aria-pressed=true]{background:var(--primary);color:var(--paper);border-color:var(--primary)}
-.twostat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.twostat .stat .v{font-size:18px}
-.note-table td,.note-table th{font-variant-numeric:tabular-nums;font-size:13px}.note-table td:first-child{font-weight:700}
-.warnbox{border-left:4px solid var(--amber);padding:13px 17px;background:var(--pale);border-radius:0 10px 10px 0;margin:15px 0}
-@media(max-width:660px){.split,.twostat{grid-template-columns:1fr 1fr}.equation-stack>div{font-size:18px}.stats .stat .v{font-size:17px}}
-@media(max-width:430px){.twostat{grid-template-columns:1fr 1fr}}
+                if (!itemStr) {
+                    return undefined
+                }
+                let item
+                try {
+                    item = JSON.parse(itemStr)
+                } catch (error) {
+                    localStorage.removeItem(key)
+                    return undefined
+                }
+                const now = new Date()
 
-.chart-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-@media(max-width:600px){.chart-scroll .chart{min-width:670px}.note-table{min-width:640px}}
-@media print{.chart-scroll{overflow:visible}.chart-scroll .chart{min-width:0}}
-.blog-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:0 0 1.2rem;color:var(--muted);font-size:.9rem}.blog-crumb a{color:var(--primary);text-decoration:none}.blog-crumb a:hover{text-decoration:underline}
-</style>
-</head>
-<body>
-<div class="layout">
-<aside class="side" aria-label="文章目录">
-  <div class="brand">MOTOR CONTROL NOTEBOOK</div>
-<a href="/categories/%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6/%E9%87%8D%E7%82%B9%E9%9A%BE%E7%82%B9/" title="返回电机控制专题">← 返回博客 · 电机控制</a>
-  <a href="#abc-first">⭐ 先看：ABC 方程总览</a>
-  <a href="#overview">00 · 总体路线：6 个概念</a>
-  <a href="#magnetism">01 · 电流为什么产生磁场</a>
-  <a href="#flux">02 · 磁通与磁链到底是什么</a>
-  <a href="#inductance">03 · 电感从何而来</a>
-  <a href="#emf">04 · 反电动势从何而来</a>
-  <a href="#voltage">05 · 从物理推导单相方程</a>
-  <a href="#threephase">06 · 三相 ABC 的完整模型</a>
-  <a href="#abc-analysis">★ 核心：ABC 相电压逐项解析</a>
-  <a href="#lab">07 · 交互实验：电流与反电动势</a>
-  <a href="#engineering">08 · 在嵌入式控制中怎么用</a>
-  <a href="#pitfalls">09 · 常见误区与测量注意</a>
-  <a href="#review">10 · 一页复习 & 自测</a>
-  <a href="#sources">延伸阅读与参考资料</a>
-  <div class="tips">V2 修订：修正电角度频率演示，新增ABC相电压分解实验与相电压/桥臂电压推导。SVG 图、脚本均内置，可离线运行。</div>
-</aside>
-<main class="main"><nav class="blog-crumb"><a href="/">Xin 的博客</a><span> / </span><a href="/categories/%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6/%E9%87%8D%E7%82%B9%E9%9A%BE%E7%82%B9/">电机控制 · 重点难点</a><span> / ABC 电压方程</span></nav>
-<header class="hero">
+                if (now.getTime() > item.expiry) {
+                    localStorage.removeItem(key)
+                    return undefined
+                }
+                return item.value
+            }
+        };
+        const resourceRequests = new Map()
+        const loadResource = (url, create) => {
+            const absoluteUrl = new URL(url, document.baseURI).href
+            if (resourceRequests.has(absoluteUrl)) return resourceRequests.get(absoluteUrl)
+            const request = new Promise((resolve, reject) => {
+                const element = create(absoluteUrl)
+                element.addEventListener('load', () => resolve(element), {once: true})
+                element.addEventListener('error', () => {
+                    resourceRequests.delete(absoluteUrl)
+                    reject(new Error('Unable to load ' + absoluteUrl))
+                }, {once: true})
+                document.head.appendChild(element)
+            })
+            resourceRequests.set(absoluteUrl, request)
+            return request
+        }
+        const api = window.Solitude || {}
+        window.Solitude = api
+        api.installLegacyAdapter = () => {
+            const aliases = {
+                utils: api,
+                sco: api,
+                GLOBAL_CONFIG: api.config
+            }
+            Object.entries(aliases).forEach(([name, value]) => {
+                if (name in window) return
+                Object.defineProperty(window, name, {
+                    configurable: true,
+                    enumerable: false,
+                    value
+                })
+            })
+        }
+        Object.defineProperties(api, {
+            config: {configurable: true, get: () => parseConfig('site-config')},
+            page: {configurable: true, get: () => parseConfig('config-diff')}
+        })
+        Object.assign(api, {
+            saveToLocal: saveToLocal,
+            loadStyle: (url, options = {}) => loadResource(url, href => {
+                const link = document.createElement('link')
+                link.rel = 'stylesheet'
+                link.href = href
+                if (options.id) link.id = options.id
+                return link
+            }),
+            loadScript: (url, options = {}) => {
+              if (url.includes('barrage')) api.installLegacyAdapter()
+              return loadResource(url, src => {
+                const script = document.createElement('script')
+                script.src = src
+                script.async = options.async !== false
+                Object.entries(options.attributes || {}).forEach(([key, value]) => script.setAttribute(key, value))
+                return script
+              })
+            },
+            addGlobalFn: (key, fn, name = false, parent = window) => {
+                const globalFn = parent.globalFn || {}
+                const keyObj = globalFn[key] || {}
+
+                if (name && keyObj[name]) return
+
+                name = name || Object.keys(keyObj).length
+                keyObj[name] = fn
+                globalFn[key] = keyObj
+                parent.globalFn = globalFn
+            },
+            addEventListenerPjax: (ele, event, fn, option = false) => {
+              ele.addEventListener(event, fn, option)
+              api.addGlobalFn('pjax', () => {
+                  ele.removeEventListener(event, fn, option)
+              })
+            },
+            diffDateFormat: (selector) => {
+                selector.forEach(item => {
+                    const date = new Date(item.getAttribute('datetime') || item.textContent);
+                    item.textContent = (date.getMonth() + 1).toString()+'/'+date.getDate().toString();
+                });
+            },
+        })
+        api.getCSS = (url, id = false) => api.loadStyle(url, {id})
+        api.getScript = (url, attr = {}) => api.loadScript(url, {attributes: attr})
+        api.on = (name, handler) => {
+            const eventName = 'solitude:' + name
+            document.addEventListener(eventName, handler)
+            return () => document.removeEventListener(eventName, handler)
+        }
+        api.navigate = url => api.pjax?.loadUrl ? api.pjax.loadUrl(url) : window.location.assign(url)
+    })()</script><!-- theme--><script>initTheme = () => {
+    let isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const cachedMode = Solitude.saveToLocal.get('theme');
+    if (cachedMode === undefined) {
+        const nowMode =
+            isDarkMode ? 'dark' : 'light'
+        document.documentElement.setAttribute('data-theme', nowMode);
+    } else {
+        document.documentElement.setAttribute('data-theme', cachedMode);
+    }
+    Solitude.rightMenu?.mode(cachedMode === 'dark' && isDarkMode)
+}
+initTheme()</script><template id="site-config">{"root":"/","algolia":null,"localsearch":{"preload":false,"path":"/search.xml"},"runtime":"2023-04-20 00:00:00","lazyload":{"enable":true,"error":"/img/default.avif"},"copyright":false,"highlight":{"limit":200,"expand":true,"copy":true,"syntax":"highlight.js"},"friend_links":{"async":false,"path":"/links.json","total":0,"placeholder":"","default_avatar":"/img/default_avatar.avif","more_url":"/links/","loading":"正在加载友链...","error":"友链加载失败，请稍后重试。","retry":"重新加载","random":"点击前往按钮进入随机一个友链，不保证跳转网站的安全性和可用性。本次随机到的是本站友链：⌈ ${name} ⌋","to":"前往","more":"更多","default_sort":"默认排序","random_sort":"随机排序","sort_label":"切换排序方式","scroll_left":"向左滚动","scroll_right":"向右滚动"},"random_posts":["2026/11/01/死区与死区补偿/","2024/08/28/Docker部署+宝塔SSL教程/","2024/08/28/基于TG搭建无限容量网盘/","2024/08/28/E5相关/","2024/08/28/CC 抢购脚本/","2024/08/28/ESXI安装群晖/","2024/08/28/ESXI用ssh修改ip/","2024/08/28/Typech博客搭建教程/","2024/08/28/hello-world/","2024/08/28/修改vps的ssh端口/","2024/08/28/VPS库存监控安装/","2024/08/28/TG的API获取教程/","2024/08/28/R探长/","2024/08/28/vps群晖备份教程/","2024/08/28/宝塔搭建typecho博客教程/","2024/08/28/宝塔nginx反代支持websocket/","2024/08/28/阿里云轻量应用服务器DD系统/","2024/08/28/宝塔搭建typecho教程/","2024/08/28/网站cname接入CloudFlare的超级详细教程/","2021/07/22/哪吒监控面板搭建/","2020/09/14/宝塔面板安装教程/"],"randomlink":false,"feature_modules":{"search":"local","post_ai":false,"friend_links":false,"music":false,"right_menu":false,"translate":true,"covercolor":false},"lang":{"theme":{"dark":"已切换至深色模式","light":"已切换至浅色模式"},"copy":{"success":"复制成功","error":"复制失败"},"backtop":"返回顶部","time":{"day":"天前","hour":"小时前","just":"刚刚","min":"分钟前","month":"个月前"},"day":" 天","f12":"开发者模式已打开，请遵循GPL协议。","totalk":"无需删除空行，直接输入评论即可","search":{"empty":"找不到你查询的内容：${query}","hit":"找到 ${hits} 条结果，用时 ${time} 毫秒","placeholder":"输入关键词快速查找","count":"共 \u003cb>${count}\u003c/b> 条结果。","loading":"搜索中..."}},"aside":{"state":{"morning":"✨ 早上好，新的一天开始了","noon":"🍲 午餐时间","afternoon":"🌞 下午好","night":"早点休息","goodnight":"晚安 😴"},"witty_words":[],"witty_comment":{"prefix":"好久不见，","back":"欢迎再次回来，"}},"covercolor":{"enable":false,"mode":"local","api":"https://api.qjqq.cn/api/Imgcolor?img=","time":43200000},"comment":false,"lightbox":"mediumZoom","right_menu":false,"translate":{"translateDelay":0,"defaultEncoding":2},"lure":false,"expire":false}</template><template id="config-diff">{"is_post":true,"is_page":false,"is_home":false,"page":"post","toc":true,"comment":false,"ai_text":false,"color":false}</template><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Xin 的博客" type="application/atom+xml">
+<link rel="stylesheet" href="/css/doraemon.css?v=20261129-motor-unified"></head><body id="body"><div><canvas id="universe"></canvas></div><div id="console"><div class="console-content"><div class="console-card-group" data-solitude-action="onConsoleCardGroupClick" data-solitude-event="true"><div class="console-card-group-right"><div class="console-card tags" data-solitude-action="hideConsole"><div class="card-content"><div class="author-content-item-tips">标签</div><div class="author-content-item-title">寻找感兴趣的领域</div></div><div class="card-tag-cloud"><a href="/tags/%E5%AE%9D%E5%A1%94/">宝塔<sup>7</sup></a><a href="/tags/Docker/">Docker<sup>4</sup></a><a href="/tags/Nginx/">Nginx<sup>2</sup></a><a href="/tags/SSL%E8%AF%81%E4%B9%A6/">SSL证书<sup>3</sup></a><a href="/tags/VPS/">VPS<sup>11</sup></a><a href="/tags/ESXi/">ESXi<sup>2</sup></a><a href="/tags/SSH/">SSH<sup>3</sup></a><a href="/tags/%E7%BE%A4%E6%99%96/">群晖<sup>2</sup></a><a href="/tags/%E5%BE%AE%E8%BD%AFE5/">微软E5<sup>1</sup></a><a href="/tags/Telegram/">Telegram<sup>3</sup></a><a href="/tags/%E8%84%9A%E6%9C%AC/">脚本<sup>4</sup></a><a href="/tags/%E7%9B%91%E6%8E%A7/">监控<sup>2</sup></a><a href="/tags/Hexo/">Hexo<sup>1</sup></a><a href="/tags/Typecho/">Typecho<sup>3</sup></a><a href="/tags/Cloudflare/">Cloudflare<sup>1</sup></a><a href="/tags/%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6/">电机控制<sup>1</sup></a><a href="/tags/%E6%AD%BB%E5%8C%BA%E8%A1%A5%E5%81%BF/">死区补偿<sup>1</sup></a><a href="/tags/%E9%80%86%E5%8F%98%E5%99%A8/">逆变器<sup>1</sup></a><a href="/tags/PWM/">PWM<sup>1</sup></a><a href="/tags/%E7%94%B5%E5%8A%9B%E7%94%B5%E5%AD%90/">电力电子<sup>1</sup></a><a href="/tags/%E6%8E%A7%E5%88%B6%E7%AE%97%E6%B3%95/">控制算法<sup>1</sup></a></div></div><div class="console-card history" data-solitude-action="hideConsole"><ul class="card-archive-list"><li class="item"><a href="/archives/2026/11/"><span class="date">2026/11</span><div class="count-group"><span class="count">1</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2024/08/"><span class="date">2024/08</span><div class="count-group"><span class="count">18</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2021/07/"><span class="date">2021/07</span><div class="count-group"><span class="count">1</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2020/09/"><span class="date">2020/09</span><div class="count-group"><span class="count">1</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/"><span class="date">全部文章</span><div class="count-group"><span class="count">21</span><span class="unit">篇</span></div></a></li></ul></div></div></div><div class="button-group"><div class="console-btn-item"><span class="darkmode_switchbutton" data-solitude-action="toggleTheme" title="昼夜切换" heotip="昼夜切换"><i class="solitude fas fa-circle-half-stroke"></i></span></div><div class="console-btn-item" id="consoleHideAside"><span class="asideSwitch" data-solitude-action="switchHideAside" title="边栏显示控制" heotip="边栏显示控制"><i class="solitude fas fa-arrows-left-right-to-line"></i></span></div></div></div><div class="console-mask" data-solitude-action="hideConsole"></div></div><div id="sidebar" style="zoom: 1;"><div id="menu-mask" style="display: none;"></div><div id="sidebar-menus"><div class="site-data"><div class="data-item is-center"><div class="data-item-link"><a href="/archives/"><div class="headline">文章</div><div class="length-num">21</div></a></div></div><div class="data-item is-center"><div class="data-item-link"><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div></div><div class="data-item is-center"><div class="data-item-link"><a href="/tags/"><div class="headline">标签</div><div class="length-num">21</div></a></div></div></div><span class="sidebar-menu-item-title">功能</span><div class="sidebar-menu-item"><span class="darkmode_switchbutton menu-child" data-solitude-action="toggleTheme"><i class="solitude fas fa-circle-half-stroke"></i><span>显示模式</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><span>首页</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span>文章</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="solitude  fas fa-folder-closed"></i><span>归档</span></a></li><li><a class="site-page child" href="/categories/"><i class="solitude  fas fa-clone"></i><span>分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="solitude  fas fa-tags"></i><span>标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://phxin.top/"><span>主站</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://vps.phxin.top/"><span>探针</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><span>关于</span></a></div></div><span class="sidebar-menu-item-title">标签</span><div class="card-tags"><div class="card-tag-cloud"><a href="/tags/%E5%AE%9D%E5%A1%94/">宝塔<sup>7</sup></a><a href="/tags/Docker/">Docker<sup>4</sup></a><a href="/tags/Nginx/">Nginx<sup>2</sup></a><a href="/tags/SSL%E8%AF%81%E4%B9%A6/">SSL证书<sup>3</sup></a><a href="/tags/VPS/">VPS<sup>11</sup></a><a href="/tags/ESXi/">ESXi<sup>2</sup></a><a href="/tags/SSH/">SSH<sup>3</sup></a><a href="/tags/%E7%BE%A4%E6%99%96/">群晖<sup>2</sup></a><a href="/tags/%E5%BE%AE%E8%BD%AFE5/">微软E5<sup>1</sup></a><a href="/tags/Telegram/">Telegram<sup>3</sup></a><a href="/tags/%E8%84%9A%E6%9C%AC/">脚本<sup>4</sup></a><a href="/tags/%E7%9B%91%E6%8E%A7/">监控<sup>2</sup></a><a href="/tags/Hexo/">Hexo<sup>1</sup></a><a href="/tags/Typecho/">Typecho<sup>3</sup></a><a href="/tags/Cloudflare/">Cloudflare<sup>1</sup></a><a href="/tags/%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6/">电机控制<sup>1</sup></a><a href="/tags/%E6%AD%BB%E5%8C%BA%E8%A1%A5%E5%81%BF/">死区补偿<sup>1</sup></a><a href="/tags/%E9%80%86%E5%8F%98%E5%99%A8/">逆变器<sup>1</sup></a><a href="/tags/PWM/">PWM<sup>1</sup></a><a href="/tags/%E7%94%B5%E5%8A%9B%E7%94%B5%E5%AD%90/">电力电子<sup>1</sup></a><a href="/tags/%E6%8E%A7%E5%88%B6%E7%AE%97%E6%B3%95/">控制算法<sup>1</sup></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav class="show" id="nav" data-solitude-action="onNavBlankClickCloseConsole" data-solitude-event="true"><div id="nav-group"><div id="blog_name"><a href="/" title="返回博客主页" id="site-name" heotip="返回博客主页"><span class="title">Xin 的博客</span><i class="solitude fas fa-home"></i></a></div><div id="page-name-mask"><div id="page-name"><a id="page-name-text" data-solitude-action="toTop" title="返回顶部" heotip="返回顶部">三相电机 ABC 电压方程详解：从磁链、电感到反电动势</a></div></div><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><span>首页</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span>文章</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="solitude  fas fa-folder-closed"></i><span>归档</span></a></li><li><a class="site-page child" href="/categories/"><i class="solitude  fas fa-clone"></i><span>分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="solitude  fas fa-tags"></i><span>标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://phxin.top/"><span>主站</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://vps.phxin.top/"><span>探针</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><span>关于</span></a></div></div></div><div id="nav-left"></div><div id="nav-right"><div class="nav-button" id="randomPost_button"><a class="site-page" data-solitude-action="randomPost" data-solitude-prevent="true" title="随机一篇文章" heotip="随机一篇文章" href="javascript:void(0);"><i class="solitude fas fa-dice-d6"></i></a></div><div class="nav-button" id="search-button"><a class="site-page social-icon search" href="javascript:void(0);" title="搜索" heotip="搜索"><i class="solitude fas fa-magnifying-glass"></i></a></div><div class="nav-button" id="nav-totop" data-solitude-action="toTop" title="返回顶部" heotip="返回顶部"><a class="totopbtn"><i class="solitude fas fa-arrow-up"></i><span id="percent">0</span></a></div><div id="toggle-menu"><a class="site-page"><i class="solitude fas fa-bars"></i></a></div></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><div id="post-firstinfo"><div class="meta-firstline"><a class="post-meta-original" title="该文章为原创文章，注意版权协议">原创</a><span class="post-meta-categories"><a class="post-meta-categories" href="/categories/%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6/">电机控制</a></span><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6/"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>电机控制</span></a><a class="post-meta__tags" href="/tags/%E6%8E%A7%E5%88%B6%E7%AE%97%E6%B3%95/"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>控制算法</span></a><a class="post-meta__tags" href="/tags/%E7%94%B5%E5%8A%9B%E7%94%B5%E5%AD%90/"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>电力电子</span></a></div></div></div></div><h1 class="post-title">三相电机 ABC 电压方程详解：从磁链、电感到反电动势</h1><div id="post-meta"><div class="meta-secondline"><span class="post-meta-date"><time datetime="2026-11-03">2026-11-03</time></span></div></div></div><div class="post-radius-bottom"></div><article class="post-content article-container"><div class="abc-doc"><header class="hero">
   <div class="eyebrow">Motor fundamentals · 原理篇 / ABC-01</div>
-  <h1>三相电机 ABC <br>相电压方程详解</h1>
+  
   <p class="lead">先明确 ABC 三相相电压方程，再从磁链、电感、反电动势的物理来源推导，最后用<strong>真实时间轴</strong>观察转速改变频率，以及三相每个电压分量如何叠加。</p>
   <div class="meta"><span class="pill">PMSM / BLDC 基础</span><span class="pill">图解 + 推导 + 互动演示</span><span class="pill">建议阅读 45–65 分钟</span><span class="pill">V2 · 2026-11-02 校对修订</span></div>
-  <div class="actionbar"><button class="btn" id="themeButton" type="button">◐ 切换明暗主题</button><button class="btn" type="button" onclick="window.print()">▤ 打印 / 保存 PDF</button><button class="btn" type="button" onclick="document.getElementById('review').scrollIntoView({behavior:'smooth'})">◎ 跳到复习卡</button></div>
+  <div class="actionbar"><button class="btn" type="button" onclick="window.print()">▤ 打印 / 保存 PDF</button><button class="btn" type="button" onclick="document.getElementById('review').scrollIntoView({behavior:'smooth'})">◎ 跳到复习卡</button></div>
   <div class="introbox">
     <div class="q">贯穿全文的主线：同一个磁链导数，解释电感项和反电动势项</div>
     <svg viewBox="0 0 810 160" role="img" aria-label="电流产生磁场、磁通、磁链；磁链变化产生感应电压" style="display:block;width:100%;height:auto">
@@ -529,12 +615,10 @@ void model_step(PhaseModel *m,
 <li><a href="https://onlinedocs.microchip.com/oxy/GUID-AAAF8F97-D139-4A93-A154-AA3C6EE6BB22-en-US-1/GUID-007091E0-0021-4359-A50B-127AF65C0B1C.html" target="_blank" rel="noopener">Microchip — Equation-based Flux Weakening</a>。反电动势随转速增加、母线电压限制与弱磁控制的联系。</li>
 </ol>
 </section>
-<footer class="foot"><div><strong>ABC 三相相电压方程详解｜V2 校对修订版</strong></div><p>适合放在个人博客的独立 HTML 文章。所有样式、示意图和交互脚本均包含在一个文件中；不依赖 CDN、MathJax 或外部 JavaScript。V2 已校正“转速-电角频率”显示方式并加入 ABC 相电压分解。插图为教学示意，不能作为实际电机结构图或安全接线图。</p></footer>
-</main></div>
+<footer class="foot"><div><strong>ABC 三相相电压方程详解｜V2 校对修订版</strong></div><p>交互图表由页面内置脚本生成，亮色与深色显示跟随博客的全局主题设置。</p></footer></div>
 <script>
 (function(){'use strict';
-const root=document.documentElement, themeButton=document.getElementById('themeButton');
-themeButton.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';renderAll()});
+// 明暗模式由博客全局主题控制，图表颜色通过 CSS 变量自动更新。
 const NS='http://www.w3.org/2000/svg';function el(t,a={},parent){const n=document.createElementNS(NS,t);Object.entries(a).forEach(([k,v])=>n.setAttribute(k,v));if(parent)parent.appendChild(n);return n}
 function tx(svg,text,x,y,extra={}){const n=el('text',{x,y,...extra},svg);n.textContent=text;return n}
 function line(svg,x1,y1,x2,y2,extra={}){return el('line',{x1,y1,x2,y2,...extra},svg)}
@@ -612,6 +696,75 @@ document.getElementById('emfAngleMode').addEventListener('click',()=>{emfView='a
 renderAll();
 if('IntersectionObserver'in window){const navs=[...document.querySelectorAll('.side a[href^="#"]')];const watcher=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){navs.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}})},{rootMargin:'-10% 0px -75% 0px'});document.querySelectorAll('main section[id]').forEach(s=>watcher.observe(s))}
 })();
-</script>
-</body>
-</html>
+</script></article><div class="post-copyright"><div class="post-copyright__author_group"><div class="post-copyright__author_img"><img class="post-copyright__author_img_front" src= "" data-lazy-src="/img/logo.png"></div><div class="post-copyright__author_name">xinintop</div><div class="post-copyright__author_desc"></div></div><div class="post-tools" id="post-tools"><div class="post-tools-left"><div id="quit-box" data-solitude-action="hideReward"></div></div></div><div class="post-copyright__notice"><span class="post-copyright-info">本文是原创文章，采用<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a>协议，完整转载请注明来自<a href="/">Xin 的博客</a></span></div></div><div class="post-tools-right"><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6/"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>电机控制</span></a><a class="post-meta__tags" href="/tags/%E6%8E%A7%E5%88%B6%E7%AE%97%E6%B3%95/"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>控制算法</span></a><a class="post-meta__tags" href="/tags/%E7%94%B5%E5%8A%9B%E7%94%B5%E5%AD%90/"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>电力电子</span></a></div></div></div><nav class="needEndHide pagination-post" id="pagination"><div class="next-post pull-full"><a href="/2026/11/01/%E6%AD%BB%E5%8C%BA%E4%B8%8E%E6%AD%BB%E5%8C%BA%E8%A1%A5%E5%81%BF/"><div class="pagination-info"><div class="label">上一篇</div><div class="next_info">死区与死区补偿：每个开关周期到底补了什么（10 张图解）</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="card-content"><div class="card-info-avatar is-center"><div class="top-group"><div class="sayhi" id="sayhi" data-solitude-action="changeWittyWord"></div></div></div><div class="avatar"><img alt="头像" src= "" data-lazy-src="https://github.com/wuhu-pig.png"></div><div class="description">记录 VPS / 建站 / 折腾日常</div><div class="bottom-group"><span class="left"><div class="name">xinintop</div><div class="desc"></div></span><div class="social-icons is-center"><a class="social-icon" target="_blank" rel="noopener" href="https://phxin.top/" title="主站" heotip="主站"><i class="solitude  fas fa-house"></i></a><a class="social-icon" target="_blank" rel="noopener" href="https://vps.phxin.top/" title="探针" heotip="探针"><i class="solitude  fas fa-server"></i></a><a class="social-icon" target="_blank" rel="noopener" href="https://github.com/wuhu-pig" title="Github" heotip="Github"><i class="solitude  fab fa-github"></i></a></div></div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="solitude fas fa-bars"></i><span>文章目录</span></div><div class="toc-content" id="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#abc-first">先看本篇重点 / ABC 相电压三相电压方程到底是在描述什么？</a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#overview">00 / 阅读地图先把六个容易混淆的概念分开</a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#magnetism">01 / 看得见的物理直觉导线通电，为什么就有磁场？</a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#flux">02 / 磁场如何变成数学量磁通 Φ 与磁链 ψ：两者到底差在哪？</a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#inductance">03 / 最常觉得抽象的一项电感 L 不是一个“神秘元件”，而是磁链与电流的关系</a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#emf">04 / 第二个关键直觉反电动势 e 是怎么“生”出来的？</a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#voltage">05 / 现在开始推公式三项电压到底怎样出现在同一个方程中？</a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#threephase">06 / 扩展到三相ABC 的三个方程，为何还要考虑互感？</a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#abc-analysis">核心章节 / ABC 相电压深入分析ABC 三相电压如何计算、怎样在实际电机上理解？</a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#lab">07 / 互动实验室拖动参数，亲眼看到方程如何工作</a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#engineering">08 / 联系真实嵌入式开发这个方程，怎样用到 BLDC / PMSM 控制中？</a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#pitfalls">09 / 工程上最容易踩的坑常见误区：为什么算出来和测出来不一致？</a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#review">10 / 随时打开复习五分钟复习卡 + 9 道自测题</a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#sources">References / 继续查阅可追溯的厂商技术资料</a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="solitude fas fa-map"></i><span>最近发布</span></div><div class="aside-list"><a class="aside-list-item" href="/2026/11/01/%E6%AD%BB%E5%8C%BA%E4%B8%8E%E6%AD%BB%E5%8C%BA%E8%A1%A5%E5%81%BF/" title="死区与死区补偿：每个开关周期到底补了什么（10 张图解）"><div class="content"><span class="title" href="/2026/11/01/%E6%AD%BB%E5%8C%BA%E4%B8%8E%E6%AD%BB%E5%8C%BA%E8%A1%A5%E5%81%BF/" title="死区与死区补偿：每个开关周期到底补了什么（10 张图解）">死区与死区补偿：每个开关周期到底补了什么（10 张图解）</span><span class="categories" href="/2026/11/01/%E6%AD%BB%E5%8C%BA%E4%B8%8E%E6%AD%BB%E5%8C%BA%E8%A1%A5%E5%81%BF/">电机控制</span></div></a><a class="aside-list-item" href="/2024/08/28/Docker%E9%83%A8%E7%BD%B2+%E5%AE%9D%E5%A1%94SSL%E6%95%99%E7%A8%8B/" title="Docker部署+宝塔SSL教程"><div class="content"><span class="title" href="/2024/08/28/Docker%E9%83%A8%E7%BD%B2+%E5%AE%9D%E5%A1%94SSL%E6%95%99%E7%A8%8B/" title="Docker部署+宝塔SSL教程">Docker部署+宝塔SSL教程</span><span class="categories" href="/2024/08/28/Docker%E9%83%A8%E7%BD%B2+%E5%AE%9D%E5%A1%94SSL%E6%95%99%E7%A8%8B/">云服务器</span></div></a><a class="aside-list-item" href="/2024/08/28/%E5%9F%BA%E4%BA%8ETG%E6%90%AD%E5%BB%BA%E6%97%A0%E9%99%90%E5%AE%B9%E9%87%8F%E7%BD%91%E7%9B%98/" title="基于TG搭建无限容量网盘"><div class="content"><span class="title" href="/2024/08/28/%E5%9F%BA%E4%BA%8ETG%E6%90%AD%E5%BB%BA%E6%97%A0%E9%99%90%E5%AE%B9%E9%87%8F%E7%BD%91%E7%9B%98/" title="基于TG搭建无限容量网盘">基于TG搭建无限容量网盘</span><span class="categories" href="/2024/08/28/%E5%9F%BA%E4%BA%8ETG%E6%90%AD%E5%BB%BA%E6%97%A0%E9%99%90%E5%AE%B9%E9%87%8F%E7%BD%91%E7%9B%98/">脚本与自动化</span></div></a><a class="aside-list-item" href="/2024/08/28/E5%E7%9B%B8%E5%85%B3/" title="E5相关"><div class="content"><span class="title" href="/2024/08/28/E5%E7%9B%B8%E5%85%B3/" title="E5相关">E5相关</span><span class="categories" href="/2024/08/28/E5%E7%9B%B8%E5%85%B3/">脚本与自动化</span></div></a><a class="aside-list-item" href="/2024/08/28/CC%20%E6%8A%A2%E8%B4%AD%E8%84%9A%E6%9C%AC/" title="CC 抢购脚本"><div class="content"><span class="title" href="/2024/08/28/CC%20%E6%8A%A2%E8%B4%AD%E8%84%9A%E6%9C%AC/" title="CC 抢购脚本">CC 抢购脚本</span><span class="categories" href="/2024/08/28/CC%20%E6%8A%A2%E8%B4%AD%E8%84%9A%E6%9C%AC/">脚本与自动化</span></div></a></div></div></div></div></main><footer id="footer"><div id="st-footer"></div><div id="footer-bar"><div class="footer-bar-links"><div class="footer-bar-left"><div class="copyright">© 2023 - 2026 By<a class="footer-bar-link" href="/" title="xinintop">xinintop</a></div><div class="beian-group"><a class="footer-bar-link" target="_blank" rel="noopener" href="https://hexo.io/" title="框架：Hexo" heotip="框架：Hexo">框架：Hexo</a><a class="footer-bar-link" target="_blank" rel="noopener" href="https://github.com/everfu/hexo-theme-solitude" title="主题：Solitude" heotip="主题：Solitude">主题：Solitude</a></div></div><div class="footer-bar-right"></div></div></div><div class="comment-barrage needEndHide"></div></footer></div><div><!-- Critical scripts loaded synchronously--><script src="/js/utils.js?v=4.0.0"></script><!-- Non-critical scripts loaded asynchronously--><script defer src="/js/third_party/waterfall.min.js?v=4.0.0"></script><script src="/pluginsSrc/pjax/pjax.min.js?v=0.2.8"></script><!-- Feature-specific scripts loaded asynchronously--><script defer src="/js/third_party/universe.min.js?v=4.0.0"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  if (typeof dark === 'function') dark();
+});
+</script><!-- UI enhancement scripts--><script src="/pluginsSrc/vanilla-lazyload/dist/lazyload.iife.min.js?v=19.1.3"></script><script defer src="/pluginsSrc/node-snackbar/dist/snackbar.min.js?v=0.1.16"></script><script src="/pluginsSrc/medium-zoom/dist/medium-zoom.min.js?v=1.1.0"></script><!-- Music player scripts--><!-- Cover color processing scripts--><script>window.paceOptions = {
+  restartOnPushState: false
+}
+
+Solitude.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+</script><script src="/pluginsSrc/pace-js/pace.min.js?v=1.2.4"></script><!-- Search functionality--><!-- Main module dynamically imports enabled first-party features.--><script type="module" src="/js/main.js?v=4.0.0"></script><div class="js-pjax"></div></div><!-- pjax--><script>function initPjax() {
+    if (typeof Pjax === 'undefined') {
+        setTimeout(initPjax, 100);
+        return;
+    }
+
+    const instance = new Pjax({
+        elements: 'a:not([target="_blank"])',
+        selectors: ["title","#body-wrap","#site-config","meta[name=\"description\"]",".js-pjax","meta[property^=\"og:\"]","#config-diff",".rs_show",".rs_hide"],
+        cacheBust: false,
+        analytics: false,
+        scrollRestoration: false
+    })
+
+    Solitude.pjax = instance;
+
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+        const newScript = document.createElement('script')
+        const content = item.text || item.textContent || item.innerHTML || ""
+        Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+        newScript.appendChild(document.createTextNode(content))
+        item.parentNode.replaceChild(newScript, item)
+    })
+
+    document.addEventListener('pjax:send', () => {
+        document.dispatchEvent(new CustomEvent('solitude:beforeNavigate'))
+        Solitude.disposePage?.()
+        Object.values(window.globalFn?.pjax || {}).forEach(dispose => dispose())
+        if (window.globalFn) window.globalFn.pjax = {}
+    })
+
+    document.addEventListener('pjax:complete', async () => {
+        await Solitude.refresh()
+
+        document.querySelectorAll('script[data-pjax]').forEach(item => {
+            const newScript = document.createElement('script')
+            const content = item.text || item.textContent || item.innerHTML || ""
+            Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+            newScript.appendChild(document.createTextNode(content))
+            item.parentNode.replaceChild(newScript, item)
+        })
+
+        Solitude.config.lazyload.enable && window.lazyLoadInstance?.update()
+        document.dispatchEvent(new CustomEvent('solitude:afterNavigate', {
+            detail: {page: Solitude.page}
+        }))
+
+    })
+
+    document.addEventListener('pjax:error', (e) => {
+        if (e.request.status === 404) {
+            Solitude.navigate('/404.html')
+        }
+    })
+}
+
+// 初始化 Pjax
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPjax);
+} else {
+    initPjax();
+}</script><!-- google adsense--><div id="local-search"><div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="local-search-title"><nav class="search-nav"><span class="search-dialog-title" id="local-search-title">搜索</span><button class="search-close-button" type="button" aria-label="关闭搜索"><i class="solitude fas fa-xmark"></i></button></nav><div class="search-wrap"><div class="search-box"><input class="search-box-input" id="search-input" type="search" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="输入关键词快速查找" aria-label="输入关键词快速查找"></div><div id="search-suggestions" aria-label="热门搜索"></div><ul id="search-results" hidden></ul><div id="search-pagination"></div><div id="search-tips"></div></div></div><div id="search-mask"></div></div><script defer src="/js/doraemon.js?v=cd34010a"></script></body></html>
