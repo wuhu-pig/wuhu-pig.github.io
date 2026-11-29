@@ -1054,3 +1054,28 @@ html { scroll-behavior: smooth; scroll-padding-top: 84px; }
  #post .post-content .svmpost table,
  #post .post-content .abc-doc table{display:block;overflow-x:auto;white-space:nowrap;}
 }
+
+/* ABC 文章已迁入博客标题栏：收紧原独立页面 Hero 留白，避免重复大间距。 */
+#post .post-content .abc-doc .hero{
+  padding:14px 0 28px;
+  margin:0 0 22px;
+  border-bottom:1px solid var(--dk-line);
+}
+#post .post-content .abc-doc .hero .eyebrow{
+  color:var(--dk-link);
+  letter-spacing:.12em;
+}
+#post .post-content .abc-doc .hero .lead{max-width:100%;}
+#post .post-content .abc-doc .introbox{
+  padding:22px 24px;
+  margin:24px 0;
+  border-radius:14px;
+}
+#post .post-content .abc-doc .formula{ text-align:center; }
+#post .post-content .abc-doc .chart-scroll{
+  width:100%;
+  max-width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+#post .post-content .abc-doc .chart-scroll .chart{max-width:none;}
