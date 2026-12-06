@@ -71,3 +71,19 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7aa2
   .filter button.active{background:#284f86;color:#fff}
   .week-status{background:#173937;color:#a3e7d9}
 }
+
+
+/* Readability correction: toned-down cards and explicit foreground colors. */
+:root{color-scheme:light;--bg:#e9eef3;--ink:#1d2935;--muted:#4b5968;--line:#cbd5df;--card:#f4f7fa;--soft:#e4ebf2}
+.panel,.week-card,.path-card{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:0 4px 16px rgba(25,42,60,.045)}
+.panel p,.panel li,.panel td,.panel th,.week-card p,.path-card p,#doc{color:var(--ink)}
+.panel .status,.panel .meta,.week-card .meta,.path-card .meta{color:var(--muted)}
+.day,.prevnext a,.filter button{background:#edf1f5;color:var(--ink);border-color:var(--line)}
+.lesson blockquote,.notice{background:#e5edf3;color:#263746}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--bg:#0d1420;--ink:#e6edf3;--muted:#a7b4c2;--line:#344252;--card:#17212d;--soft:#202d3a}
+ .panel,.week-card,.path-card{background:var(--card);color:var(--ink);border-color:var(--line)}
+ .panel p,.panel li,.panel td,.panel th,.week-card p,.path-card p,#doc{color:var(--ink)}
+ .day,.prevnext a,.filter button{background:#1b2937;color:var(--ink);border-color:var(--line)}
+ .lesson blockquote,.notice{background:#1d3440;color:#d9e7ef}
+}
