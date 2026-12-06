@@ -32,7 +32,7 @@ vendor_scope: NXP / TI / ST / Infineon / Microchip / Renesas
 | 3 | 逐条链接体检 | 对当前主稿清点出 115 处链接引用、73 条去重 URL；本轮对关键新增资料和高价值入口做了官方页面抽查，未把抽查冒充为全量 HTTP 复测 |
 | 4 | 修正失效链接 | **6 条**确认失效并替换（NXP FreeMASTER、NXP AN4680、Renesas 两个入口、TI C2000 入口、Infineon AP32370 跳转地址） |
 | 5 | 修正编号/标题错误 | **5 处**（详见第 2 章勘误表） |
-| 6 | 补空白专题 | 新增 **34 条索引条目**（MC-076 ~ MC-110；保留 MC-082 编号空档），填上 6 个原本标"待补"的空白 |
+| 6 | 补空白专题 | 新增 **35 条索引条目**（MC-076 ~ MC-111；保留 MC-082 编号空档），填上 6 个原本标"待补"的空白 |
 | 7 | 新增体检报告与维护规范 | 见第 1、2、26、27 章 |
 
 ### 0.2 体检结论（先看这个）
@@ -138,7 +138,7 @@ vendor_scope: NXP / TI / ST / Infineon / Microchip / Renesas
 - [18. MCU 外设、定点数与实时实现](#18-mcu-外设定点数与实时实现)
 - [19. 调试工具与上位机](#19-调试工具与上位机)
 - [20. 官方 SDK 与代码仓库](#20-官方-sdk-与代码仓库)
-- [21. 新增补齐清单（MC-076 ~ MC-110）](#21-新增补齐清单mc-076--mc-110)
+- [21. 新增补齐清单（MC-076 ~ MC-111）](#21-新增补齐清单mc-076--mc-111)
 - [22. 技术方向覆盖矩阵](#22-技术方向覆盖矩阵)
 - [23. 推荐阅读顺序](#23-推荐阅读顺序)
 - [24. 本地资料目录结构](#24-本地资料目录结构)
@@ -212,6 +212,7 @@ vendor_scope: NXP / TI / ST / Infineon / Microchip / Renesas
 | MC-108 | **UM3042** — STM32 Motor Control SDK - 6-step firmware library | ST | [产品页（含文档）](https://www.st.com/en/embedded-software/x-cube-mcsdk.html) | 🟡 |
 | MC-109 | **UM3468** — STM32 Motor Control SDK 6-step startup configuration | ST | [产品页（含文档）](https://www.st.com/en/embedded-software/x-cube-mcsdk.html) | 🟡 |
 | MC-110 | Introduction to Six-Step Sensored BLDC Motor Commutation | Microchip | [官方在线教程](https://developerhelp.microchip.com/xwiki/bin/view/applications/motors/control-algorithms/bldc/sensored/) | ✅ |
+| MC-111 | **UM3259** — 6-step 无感算法参数优化（BEMF 过零、消磁屏蔽期、启动切换与 PWM ON/OFF 采样切换） | ST | [PDF](https://www.st.com.cn/resource/en/user_manual/um3259-stm32-motor-control-sdk--6step-firmware-sensorless-parameter-optimization-stmicroelectronics.pdf) | ✅ |
 
 **建议按这个顺序读**：Hall 码表与非法状态 → 六步换相表 → 60° 电角区间与机械角/极对数 → PWM 调速与电流限制 → 反电动势过零检测 → blanking time / 低速过零困难 → 启动与开环拖动 → 正反转、堵转和缺相保护。NXP AN4718 与 AN4704 可作为同一 S12ZVM 平台上有感/无感 BLDC 的对照。
 
@@ -774,9 +775,10 @@ Iqs_refmax = sqrt(Imotor_max² − Ids_fw²)
 | **MC-105（新）** | **AN4704** — 3-phase Sensorless BLDC Motor Control Kit with S12 MagniV MC9S12ZVM | NXP | [PDF](https://www.nxp.com/docs/en/application-note/AN4704.pdf) | ✅ |
 | **MC-106（新）** | **AN13571** — Brushless DC (BLDC) Motor Control Demo on LPC553x/LPC55S3x | NXP | [PDF](https://www.nxp.com/docs/en/application-note/AN13571.pdf) | ✅ |
 | **MC-107（新）** | **R01AN5493EJ0100** — 120-degree conducting control for PMSM using Hall sensors (Implementation) | Renesas | [PDF](https://www.renesas.com/en/document/apn/rx23t-120-degree-conducting-control-permanent-magnetic-synchronous-motor-using-hall-sensors-0) | ✅ |
-| **MC-108（新）** | **UM3042** — STM32 Motor Control SDK - 6-step firmware library | ST | [产品页（含文档）](https://www.st.com/en/embedded-software/x-cube-mcsdk.html) | 🟡 |
-| **MC-109（新）** | **UM3468** — STM32 Motor Control SDK 6-step startup configuration | ST | [产品页（含文档）](https://www.st.com/en/embedded-software/x-cube-mcsdk.html) | 🟡 |
+| **MC-108（新）** | **UM3042** — STM32 Motor Control SDK - 6-step firmware library（Rev 2） | ST | [PDF](https://www.st.com/resource/en/user_manual/um3042-stm32-motor-control-sdk--6step-firmware-library-stmicroelectronics.pdf) · [产品页](https://www.st.com/en/embedded-software/x-cube-mcsdk.html) | ✅ |
+| **MC-109（新）** | **UM3468** — STM32 Motor Control SDK 6-step startup configuration（Rev 1，2026-01） | ST | [PDF](https://www.st.com/resource/en/user_manual/um3468-stm32-motor-control-sdk-6step-startup-configuration-stmicroelectronics.pdf) · [产品页](https://www.st.com/en/embedded-software/x-cube-mcsdk.html) | ✅ |
 | **MC-110（新）** | Introduction to Six-Step Sensored BLDC Motor Commutation | Microchip | [官方在线教程](https://developerhelp.microchip.com/xwiki/bin/view/applications/motors/control-algorithms/bldc/sensored/) | ✅ |
+| **MC-111（新）** | **UM3259** — STM32 Motor Control SDK 6-step firmware sensor-less parameter optimization | ST | [PDF](https://www.st.com.cn/resource/en/user_manual/um3259-stm32-motor-control-sdk--6step-firmware-sensorless-parameter-optimization-stmicroelectronics.pdf) · [产品页](https://www.st.com/en/embedded-software/x-cube-mcsdk.html) | ✅ |
 
 **工具选型建议**
 
@@ -815,7 +817,7 @@ Iqs_refmax = sqrt(Imotor_max² − Ids_fw²)
 
 ---
 
-## 21. 新增补齐清单（MC-076 ~ MC-110）
+## 21. 新增补齐清单（MC-076 ~ MC-111）
 
 **这是本次整理的核心增量。** 每条均对应原稿缺口或补充的工程路径。编号 MC-082 暂留空档，不复用、不强行填号。
 
@@ -1001,6 +1003,7 @@ Iqs_refmax = sqrt(Imotor_max² − Ids_fw²)
 | 38 | MC-106 | NXP AN13571 | 在 LPC55 平台复现 Hall BLDC 示例 |
 | 39 | MC-105 | NXP AN4704 | 对照无感 BLDC 启动与反电动势检测 |
 | 40 | MC-107/108/109/110 | Renesas / ST / Microchip 六步资料 | 横向比较外设映射、换相状态机和启动配置 |
+| 41 | MC-111 | ST UM3259 | 深入 BEMF 过零检测、消磁屏蔽期、过零到换相延时和 PWM ON/OFF 采样切换 |
 
 ---
 
