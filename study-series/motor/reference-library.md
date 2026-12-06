@@ -32,7 +32,7 @@ vendor_scope: NXP / TI / ST / Infineon / Microchip / Renesas
 | 3 | 逐条链接体检 | 对当前主稿清点出 115 处链接引用、73 条去重 URL；本轮对关键新增资料和高价值入口做了官方页面抽查，未把抽查冒充为全量 HTTP 复测 |
 | 4 | 修正失效链接 | **6 条**确认失效并替换（NXP FreeMASTER、NXP AN4680、Renesas 两个入口、TI C2000 入口、Infineon AP32370 跳转地址） |
 | 5 | 修正编号/标题错误 | **5 处**（详见第 2 章勘误表） |
-| 6 | 补空白专题 | 新增 **35 条索引条目**（MC-076 ~ MC-111；保留 MC-082 编号空档），填上 6 个原本标"待补"的空白 |
+| 6 | 补空白专题 | 新增 **38 条索引条目**（MC-076 ~ MC-114；保留 MC-082 编号空档），填上 6 个原本标"待补"的空白 |
 | 7 | 新增体检报告与维护规范 | 见第 1、2、26、27 章 |
 
 ### 0.2 体检结论（先看这个）
@@ -138,7 +138,7 @@ vendor_scope: NXP / TI / ST / Infineon / Microchip / Renesas
 - [18. MCU 外设、定点数与实时实现](#18-mcu-外设定点数与实时实现)
 - [19. 调试工具与上位机](#19-调试工具与上位机)
 - [20. 官方 SDK 与代码仓库](#20-官方-sdk-与代码仓库)
-- [21. 新增补齐清单（MC-076 ~ MC-111）](#21-新增补齐清单mc-076--mc-111)
+- [21. 新增补齐清单（MC-076 ~ MC-114）](#21-新增补齐清单mc-076--mc-114)
 - [22. 技术方向覆盖矩阵](#22-技术方向覆盖矩阵)
 - [23. 推荐阅读顺序](#23-推荐阅读顺序)
 - [24. 本地资料目录结构](#24-本地资料目录结构)
@@ -215,9 +215,15 @@ vendor_scope: NXP / TI / ST / Infineon / Microchip / Renesas
 | MC-109 | **UM3468** — STM32 Motor Control SDK 6-step startup configuration | ST | [产品页（含文档）](https://www.st.com/en/embedded-software/x-cube-mcsdk.html) | 🟡 |
 | MC-110 | Introduction to Six-Step Sensored BLDC Motor Commutation | Microchip | [官方在线教程](https://developerhelp.microchip.com/xwiki/bin/view/applications/motors/control-algorithms/bldc/sensored/) | ✅ |
 | MC-111 | **UM3259** — 6-step 无感算法参数优化（BEMF 过零、消磁屏蔽期、启动切换与 PWM ON/OFF 采样切换） | ST | [PDF](https://www.st.com.cn/resource/en/user_manual/um3259-stm32-motor-control-sdk--6step-firmware-sensorless-parameter-optimization-stmicroelectronics.pdf) | ✅ |
+| MC-112 | **AN957** — Sensored BLDC Motor Control Using dsPIC Digital Signal Controllers | Microchip | [文档页](https://www.microchip.com/en-us/application-notes/an957) · [PDF](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ApplicationNotes/ApplicationNotes/BLDCMC00957a.pdf) | ✅ |
+| MC-113 | **AN901** — Using the dsPIC30F for Sensorless BLDC Control（BEMF 检测、开环启动与闭环运行） | Microchip | [文档页](https://www.microchip.com/en-us/application-notes/an901) · [PDF](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ApplicationNotes/ApplicationNotes/SensorlessBLDCAN901a.pdf) | ✅ |
+| MC-114 | **AN885** — Brushless DC (BLDC) Motor Fundamentals | Microchip | [文档页](https://www.microchip.com/en-us/application-notes/an885) · [PDF](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ApplicationNotes/ApplicationNotes/00885a.pdf) | ✅ |
+| MC-112 | **AN957** — Sensored BLDC Motor Control Using dsPIC Digital Signal Controllers | Microchip | [文档页](https://www.microchip.com/en-us/application-notes/an957) · [PDF](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ApplicationNotes/ApplicationNotes/BLDCMC00957a.pdf) | ✅ |
+| MC-113 | **AN901** — Using the dsPIC30F for Sensorless BLDC Control（BEMF 检测、开环启动与闭环运行） | Microchip | [文档页](https://www.microchip.com/en-us/application-notes/an901) · [PDF](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ApplicationNotes/ApplicationNotes/SensorlessBLDCAN901a.pdf) | ✅ |
+| MC-114 | **AN885** — Brushless DC (BLDC) Motor Fundamentals | Microchip | [文档页](https://www.microchip.com/en-us/application-notes/an885) · [PDF](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ApplicationNotes/ApplicationNotes/00885a.pdf) | ✅ |
 | MC-111 | **UM3259** — 6-step 无感算法参数优化（BEMF 过零、消磁屏蔽期、启动切换与 PWM ON/OFF 采样切换） | ST | [PDF](https://www.st.com.cn/resource/en/user_manual/um3259-stm32-motor-control-sdk--6step-firmware-sensorless-parameter-optimization-stmicroelectronics.pdf) | ✅ |
 
-**建议按这个顺序读**：Hall 码表与非法状态 → 六步换相表 → 60° 电角区间与机械角/极对数 → PWM 调速与电流限制 → 反电动势过零检测 → blanking time / 低速过零困难 → 启动与开环拖动 → 正反转、堵转和缺相保护。NXP AN4718 与 AN4704 可作为同一 S12ZVM 平台上有感/无感 BLDC 的对照。
+**建议按这个顺序读**：先看 Microchip AN885 建立 BLDC 结构与反电动势基础；再读 NXP AN4718、Microchip AN957 和 AN13571 理解 Hall 码表与六步换相；随后读 NXP AN4704、Microchip AN901 和 ST UM3259，研究 BEMF 过零检测、消磁屏蔽期、开环启动与闭环切换；最后用 Renesas R01AN5493、ST UM3042/UM3468 做跨平台对照。AN957/AN901 属于较早的 dsPIC30F 资料，适合学原理与状态机，不应直接照搬外设寄存器配置。
 
 **重点研究**
 
@@ -822,7 +828,7 @@ Iqs_refmax = sqrt(Imotor_max² − Ids_fw²)
 
 ---
 
-## 21. 新增补齐清单（MC-076 ~ MC-111）
+## 21. 新增补齐清单（MC-076 ~ MC-114）
 
 **这是本次整理的核心增量。** 每条均对应原稿缺口或补充的工程路径。编号 MC-082 暂留空档，不复用、不强行填号。
 
@@ -874,8 +880,8 @@ Iqs_refmax = sqrt(Imotor_max² − Ids_fw²)
 | PMSM 基本模型 | MC-001/002/003 | 较完整 | ✅ 较完整 |
 | FOC 总体架构 | MC-001/004/006 | 较完整 | ✅ 较完整 |
 | **有感编码器 FOC** | **MC-101/102/103/067** | 待补充 | 🟡 有工程资料（需按 MCU/编码器接口选型） |
-| **BLDC Hall 六步换相** | **MC-104/106/107/108/109/110** | 待补充 | ✅ 有工程资料 |
-| **无感 BLDC 反电动势换相** | **MC-105/111** | 待补充 | 🟡 有工程资料（需继续补充过零滤波与启动策略） |
+| **BLDC Hall 六步换相** | **MC-104/106/107/108/109/110/112** | 待补充 | ✅ 有工程资料 |
+| **无感 BLDC 反电动势换相** | **MC-105/111/113** | 待补充 | 🟡 有工程资料（需继续补充过零滤波与启动策略） |
 | Clarke / Park 变换 | MC-004/010 | 较完整 | ✅ 较完整 |
 | dq 轴电压/磁链方程 | MC-001/002/003 | 有工程资料 | ✅ 较完整 |
 | 电磁转矩方程 | MC-001/002 | 有工程资料 | ✅ 较完整 |
@@ -1009,6 +1015,9 @@ Iqs_refmax = sqrt(Imotor_max² − Ids_fw²)
 | 39 | MC-105 | NXP AN4704 | 对照无感 BLDC 启动与反电动势检测 |
 | 40 | MC-107/108/109/110 | Renesas / ST / Microchip 六步资料 | 横向比较外设映射、换相状态机和启动配置 |
 | 41 | MC-111 | ST UM3259 | 深入 BEMF 过零检测、消磁屏蔽期、过零到换相延时和 PWM ON/OFF 采样切换 |
+| 42 | MC-114 | Microchip AN885 | 建立 BLDC 电机结构、反电动势和换相的基础模型 |
+| 43 | MC-112 | Microchip AN957 | 研究 Hall 码表、CN 中断、六步换相表与速度 PI |
+| 44 | MC-113 | Microchip AN901 | 对照 BEMF 检测、开环启动与闭环无感 BLDC 控制 |
 
 ---
 
