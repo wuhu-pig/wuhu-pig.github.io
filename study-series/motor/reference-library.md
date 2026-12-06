@@ -216,6 +216,10 @@ vendor_scope: NXP / TI / ST / Infineon / Microchip / Renesas
 | MC-110 | Introduction to Six-Step Sensored BLDC Motor Commutation | Microchip | [官方在线教程](https://developerhelp.microchip.com/xwiki/bin/view/applications/motors/control-algorithms/bldc/sensored/) | ✅ |
 | MC-111 | **UM3259** — 6-step 无感算法参数优化（BEMF 过零、消磁屏蔽期、启动切换与 PWM ON/OFF 采样切换） | ST | [PDF](https://www.st.com.cn/resource/en/user_manual/um3259-stm32-motor-control-sdk--6step-firmware-sensorless-parameter-optimization-stmicroelectronics.pdf) | ✅ |
 | MC-112 | **AN957** — Sensored BLDC Motor Control Using dsPIC Digital Signal Controllers | Microchip | [文档页](https://www.microchip.com/en-us/application-notes/an957) · [PDF](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ApplicationNotes/ApplicationNotes/BLDCMC00957a.pdf) | ✅ |
+| MC-113 | **AN901** — Using the dsPIC30F for Sensorless BLDC Control | Microchip | [文档页](https://www.microchip.com/en-us/application-notes/an901) · [PDF](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ApplicationNotes/ApplicationNotes/SensorlessBLDCAN901a.pdf) | ✅ |
+| MC-114 | **AN885** — Brushless DC (BLDC) Motor Fundamentals | Microchip | [文档页](https://www.microchip.com/en-us/application-notes/an885) · [PDF](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ApplicationNotes/ApplicationNotes/00885a.pdf) | ✅ |
+
+| MC-112 | **AN957** — Sensored BLDC Motor Control Using dsPIC Digital Signal Controllers | Microchip | [文档页](https://www.microchip.com/en-us/application-notes/an957) · [PDF](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ApplicationNotes/ApplicationNotes/BLDCMC00957a.pdf) | ✅ |
 | MC-113 | **AN901** — Using the dsPIC30F for Sensorless BLDC Control（BEMF 检测、开环启动与闭环运行） | Microchip | [文档页](https://www.microchip.com/en-us/application-notes/an901) · [PDF](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ApplicationNotes/ApplicationNotes/SensorlessBLDCAN901a.pdf) | ✅ |
 | MC-114 | **AN885** — Brushless DC (BLDC) Motor Fundamentals | Microchip | [文档页](https://www.microchip.com/en-us/application-notes/an885) · [PDF](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ApplicationNotes/ApplicationNotes/00885a.pdf) | ✅ |
 | MC-112 | **AN957** — Sensored BLDC Motor Control Using dsPIC Digital Signal Controllers | Microchip | [文档页](https://www.microchip.com/en-us/application-notes/an957) · [PDF](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ApplicationNotes/ApplicationNotes/BLDCMC00957a.pdf) | ✅ |
@@ -868,6 +872,10 @@ Iqs_refmax = sqrt(Imotor_max² − Ids_fw²)
 | MC-108 | ST UM3042 | STM32 Motor Control SDK 六步固件库 | ⭐⭐⭐⭐ |
 | MC-109 | ST UM3468 | STM32 六步启动配置指南 | ⭐⭐⭐ |
 | MC-110 | Microchip Six-Step Sensored BLDC | Hall 六步换相基础与 dsPIC 实现思路 | ⭐⭐⭐ |
+| MC-111 | ST UM3259 | 无感六步 BEMF 过零检测、消磁屏蔽期与换相时序 | ⭐⭐⭐⭐ |
+| MC-112 | Microchip AN957 | Hall 码表、CN 中断、六步换相表与速度 PI | ⭐⭐⭐⭐ |
+| MC-113 | Microchip AN901 | 无感 BLDC BEMF 检测、开环启动与闭环运行 | ⭐⭐⭐⭐ |
+| MC-114 | Microchip AN885 | BLDC 电机结构、反电动势与换相基础 | ⭐⭐⭐⭐ |
 
 ---
 
