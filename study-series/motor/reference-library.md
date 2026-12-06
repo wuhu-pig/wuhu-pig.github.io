@@ -213,6 +213,7 @@ vendor_scope: NXP / TI / ST / Infineon / Microchip / Renesas
 | MC-109 | **UM3468** — STM32 Motor Control SDK 6-step startup configuration | ST | [产品页（含文档）](https://www.st.com/en/embedded-software/x-cube-mcsdk.html) | 🟡 |
 | MC-110 | Introduction to Six-Step Sensored BLDC Motor Commutation | Microchip | [官方在线教程](https://developerhelp.microchip.com/xwiki/bin/view/applications/motors/control-algorithms/bldc/sensored/) | ✅ |
 | MC-111 | **UM3259** — 6-step 无感算法参数优化（BEMF 过零、消磁屏蔽期、启动切换与 PWM ON/OFF 采样切换） | ST | [PDF](https://www.st.com.cn/resource/en/user_manual/um3259-stm32-motor-control-sdk--6step-firmware-sensorless-parameter-optimization-stmicroelectronics.pdf) | ✅ |
+| MC-111 | **UM3259** — 6-step 无感算法参数优化（BEMF 过零、消磁屏蔽期、启动切换与 PWM ON/OFF 采样切换） | ST | [PDF](https://www.st.com.cn/resource/en/user_manual/um3259-stm32-motor-control-sdk--6step-firmware-sensorless-parameter-optimization-stmicroelectronics.pdf) | ✅ |
 
 **建议按这个顺序读**：Hall 码表与非法状态 → 六步换相表 → 60° 电角区间与机械角/极对数 → PWM 调速与电流限制 → 反电动势过零检测 → blanking time / 低速过零困难 → 启动与开环拖动 → 正反转、堵转和缺相保护。NXP AN4718 与 AN4704 可作为同一 S12ZVM 平台上有感/无感 BLDC 的对照。
 
@@ -340,6 +341,8 @@ vendor_scope: NXP / TI / ST / Infineon / Microchip / Renesas
 | **MC-077（新）** | **MCAF 5.1.4 — Overmodulation**（过调制：线性区边界、过调制区处理、与电流采样的冲突） | Microchip | [在线文档](https://microchiptech.github.io/mcaf-doc/9.0.2/algorithms/foc/overmodulation.html) | ✅ |
 | **MC-076（新）** | **MCAF 第 5 章 — Detailed Algorithm Notes**（总入口，含 FOC/启动/停机/估算器/磁链/限流/死区/电压控制/测温） | Microchip | [在线文档](https://microchiptech.github.io/mcaf-doc/9.0.2/algorithms/index.html) | ✅ |
 | MC-021 | SPRA524（SVPWM 开关序列与波形模式，含过调制前的线性区推导） | TI | [PDF](https://www.ti.com/lit/pdf/SPRA524) | ✅ |
+
+> **版本边界提醒**：MCAF R9 RC32（文档版本 9.0.2）的目录确实包含 5.5.1 弱磁、5.5.2 MTPA 与 5.5.3 d 轴参考生成等算法说明；但同一版本的 5.1.4 Overmodulation 页面又写明当前 MCAF 不支持 MTPA/FW。两处描述存在版本/实现边界上的不一致。因此本库把它们作为原厂算法资料收录，不把“有算法说明”直接等同于“某个 MCAF 软件包已完整提供可直接调用的实现”；移植前应核对对应 SDK tag、源代码和 feature support notes。
 
 **为什么这份文档值得单独拎出来**
 
@@ -870,7 +873,7 @@ Iqs_refmax = sqrt(Imotor_max² − Ids_fw²)
 | FOC 总体架构 | MC-001/004/006 | 较完整 | ✅ 较完整 |
 | **有感编码器 FOC** | **MC-101/102/103/067** | 待补充 | 🟡 有工程资料（需按 MCU/编码器接口选型） |
 | **BLDC Hall 六步换相** | **MC-104/106/107/108/109/110** | 待补充 | ✅ 有工程资料 |
-| **无感 BLDC 反电动势换相** | **MC-105** | 待补充 | 🟡 有工程资料（需继续补充过零滤波与启动策略） |
+| **无感 BLDC 反电动势换相** | **MC-105/111** | 待补充 | 🟡 有工程资料（需继续补充过零滤波与启动策略） |
 | Clarke / Park 变换 | MC-004/010 | 较完整 | ✅ 较完整 |
 | dq 轴电压/磁链方程 | MC-001/002/003 | 有工程资料 | ✅ 较完整 |
 | 电磁转矩方程 | MC-001/002 | 有工程资料 | ✅ 较完整 |
