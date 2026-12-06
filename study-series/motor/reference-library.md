@@ -192,10 +192,12 @@ vendor_scope: NXP / TI / ST / Infineon / Microchip / Renesas
 
 | 编号 | 文档 | 厂商 | 链接 | 核验 |
 |---|---|---|---|---|
-| MC-101 | **AN2757** — Sensored (Encoder-Based) FOC of Three-Phase PMSM | Microchip | [文档页](https://www.microchip.com/en-us/application-notes/an2757) · [PDF](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Sensored-Encoder-Based%29-Field-Oriented-Control-of-Three-Phase-Permanent-Magnet-Synchronous-DS00002757A.pdf) | ✅ |
+| MC-101 | **AN2757** — Sensored (Encoder-Based) FOC of Three-Phase PMSM（2024 Rev B；示例含 SAME70 QDEC 与 PIC32MK QEI，电机示例为 SPM） | Microchip | [文档页](https://www.microchip.com/en-us/application-notes/an2757) · [PDF](https://ww1.microchip.com/downloads/aemDocuments/documents/MCU32/ApplicationNotes/ApplicationNotes/AN2757-Sensored-Field-Oriented-Control-of-Three-Phase-Permanent-Magnet-Synchronous-%2BMotor-DS00002757.pdf) | ✅ |
 | MC-102 | **AN14454** — 3-phase Sensorless PMSM Motor Control with S32M244（含可选编码器位置传感器路径） | NXP | [PDF](https://www.nxp.com/docs/en/application-note/AN14454.pdf) | ✅ |
 | MC-103 | C2000 DriverLib — eQEP Module API | TI | [在线 API](https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/eqep.html) | ✅ |
 | MC-067 | ST UM3027 — FOC Quadrature Encoder 配置（Section 3.5.9.3） | ST | [PDF](https://www.st.com/resource/en/user_manual/um3027-how-to-use-stm32-motor-control-sdk-v60-workbench-stmicroelectronics.pdf) | 🟡 |
+
+**重点阅读**：AN2757 Section 7~10（Position Measurement、SAME70 Quadrature Decoder、PIC32MK Quadrature Encoder Interface、Motor Start-Up and Alignment、Index Pulse Offset）。
 
 **读这组资料时要形成的检查表**：A/B 相正交关系与方向、Index Z 脉冲、PPR/CPR 与 x1/x2/x4 计数口径、机械角/电角换算 `θe = p·θm + θoffset`、上电零位对齐、计数器回绕、低速速度估算、编码器断线/相位错误诊断。编码器提供的是位置测量，不会自动解决电角零位和安装偏差问题。
 
@@ -771,7 +773,7 @@ Iqs_refmax = sqrt(Imotor_max² − Ids_fw²)
 | MC-068 | **X2CScope**（PIC32MK / dsPIC 工程变量观察） | Microchip | [SMO 工程说明](https://onlinedocs.microchip.com/oxy/GUID-56C03F44-1868-4538-9045-11B788D32FF7-en-US-3/GUID-9C871963-3905-4AE4-8B63-CBC40550FD7F.html) · [ZS/MT 工程说明](https://onlinedocs.microchip.com/oxy/GUID-56C03F44-1868-4538-9045-11B788D32FF7-en-US-3/GUID-AE6A692E-AEB5-4E54-9947-CAE94BA53CE4.html) | ✅ |
 | **MC-099（新）** | **AMMCLib** — Automotive Math and Motor Control Library（NXP 汽车级定点库，含 FOC 全套函数） | NXP | [官方页](https://www.nxp.com/design/design-center/software/automotive-software/automotive-math-and-motor-control-library-ammclib:AMMCLIB) | 🟡 |
 | **MC-100（新）** | MCAF 5.1.3 — Current Measurement | Microchip | [在线文档](https://microchiptech.github.io/mcaf-doc/9.0.2/algorithms/foc/current_measure.html) | ✅ |
-| **MC-101（新）** | **AN2757** — Sensored (Encoder-Based) FOC of Three-Phase PMSM | Microchip | [文档页](https://www.microchip.com/en-us/application-notes/an2757) · [PDF](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Sensored-Encoder-Based%29-Field-Oriented-Control-of-Three-Phase-Permanent-Magnet-Synchronous-DS00002757A.pdf) | ✅ |
+| **MC-101（新）** | **AN2757** — Sensored (Encoder-Based) FOC of Three-Phase PMSM | Microchip | [文档页](https://www.microchip.com/en-us/application-notes/an2757) · [PDF](https://ww1.microchip.com/downloads/aemDocuments/documents/MCU32/ApplicationNotes/ApplicationNotes/AN2757-Sensored-Field-Oriented-Control-of-Three-Phase-Permanent-Magnet-Synchronous-%2BMotor-DS00002757.pdf) | ✅ |
 | **MC-102（新）** | **AN14454** — 3-phase Sensorless PMSM Motor Control with S32M244（支持可选编码器位置传感器） | NXP | [PDF](https://www.nxp.com/docs/en/application-note/AN14454.pdf) | ✅ |
 | **MC-103（新）** | C2000 DriverLib — eQEP Module API | TI | [在线 API](https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/eqep.html) | ✅ |
 | **MC-104（新）** | **AN4718** — 3-Phase BLDC Hall Sensor Application Using S12ZVM | NXP | [PDF](https://www.nxp.com/docs/en/application-note/AN4718.pdf) | ✅ |
