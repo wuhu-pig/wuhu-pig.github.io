@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1"><title>多 Agent 编码工作台怎么选？Orca、T3 Code、Paseo、Traycer 等工具科普与选型指南 | Xin 的博客</title><noscript>开启JavaScript才能访问本站哦~</noscript><link rel="icon" href="https://github.com/wuhu-pig.png"><link rel="stylesheet" href="/css/index.css?v=4.0.0"><link rel="canonical" href="https://wuhu-pig.github.io/2026/12/09/%E5%A4%9AAgent%E7%BC%96%E7%A0%81%E5%B7%A5%E4%BD%9C%E5%8F%B0%E7%A7%91%E6%99%AE%E4%B8%8E%E9%80%89%E5%9E%8B%E6%8C%87%E5%8D%97/index.html"><link rel="stylesheet" href="/pluginsSrc/@fortawesome/fontawesome-free/css/all.min.css?v=7.3.0"><!-- Feature-specific CSS--><!-- aplayer--><!-- swiper--><!-- fancybox ui--><!-- katex--><!-- Open Graph--><meta name="description" content="从模型、编码 Agent 到多 Agent 工作台和编排平台，介绍 Orca、T3 Code、Paseo、Traycer、Emdash、Gas City，并按 Windows、VS Code、Visual Studio、Debian 和 VPS 场景给出选型建议。"><!-- pwa--><meta name="apple-mobile-web-app-capable" content="Xin 的博客"><meta name="theme-color" content="var(--efu-main)"><meta name="apple-mobile-web-app-status-bar-style" content="var(--efu-main)"><link rel="bookmark" href="https://github.com/wuhu-pig.png"><link rel="apple-touch-icon" href="https://github.com/wuhu-pig.png" sizes="180x180"><script>console.log(' %c Solitude %c ' + '4.0.0' + ' %c https://github.com/everfu/hexo-theme-solitude',
+    'background:#35495e ; padding: 1px; border-radius: 3px 0 0 3px;  color: #fff',
+    'background:#ff9a9a ; padding: 1px; border-radius: 0 3px 3px 0;  color: #fff',
+    'background:unset ; padding: 1px; border-radius: 0 3px 3px 0;  color: #fff')
+</script><script>(()=>{
+        const parseConfig = (id) => {
+            const element = document.getElementById(id)
+            if (!element) return {}
+            try {
+                return JSON.parse(element.content?.textContent || element.textContent || '{}')
+            } catch (error) {
+                console.error('Invalid Solitude config:', error)
+                return {}
+            }
+        }
+        const saveToLocal = {
+            set: function setWithExpiry(key, value, ttl) {
+                if (ttl === 0)
+                    return
+                const now = new Date()
+                const expiryDay = ttl * 86400000
+                const item = {
+                    value: value,
+                    expiry: now.getTime() + expiryDay
+                }
+                localStorage.setItem(key, JSON.stringify(item))
+            },
+            get: function getWithExpiry(key) {
+                const itemStr = localStorage.getItem(key)
+
+                if (!itemStr) {
+                    return undefined
+                }
+                let item
+                try {
+                    item = JSON.parse(itemStr)
+                } catch (error) {
+                    localStorage.removeItem(key)
+                    return undefined
+                }
+                const now = new Date()
+
+                if (now.getTime() > item.expiry) {
+                    localStorage.removeItem(key)
+                    return undefined
+                }
+                return item.value
+            }
+        };
+        const resourceRequests = new Map()
+        const loadResource = (url, create) => {
+            const absoluteUrl = new URL(url, document.baseURI).href
+            if (resourceRequests.has(absoluteUrl)) return resourceRequests.get(absoluteUrl)
+            const request = new Promise((resolve, reject) => {
+                const element = create(absoluteUrl)
+                element.addEventListener('load', () => resolve(element), {once: true})
+                element.addEventListener('error', () => {
+                    resourceRequests.delete(absoluteUrl)
+                    reject(new Error('Unable to load ' + absoluteUrl))
+                }, {once: true})
+                document.head.appendChild(element)
+            })
+            resourceRequests.set(absoluteUrl, request)
+            return request
+        }
+        const api = window.Solitude || {}
+        window.Solitude = api
+        api.installLegacyAdapter = () => {
+            const aliases = {
+                utils: api,
+                sco: api,
+                GLOBAL_CONFIG: api.config
+            }
+            Object.entries(aliases).forEach(([name, value]) => {
+                if (name in window) return
+                Object.defineProperty(window, name, {
+                    configurable: true,
+                    enumerable: false,
+                    value
+                })
+            })
+        }
+        Object.defineProperties(api, {
+            config: {configurable: true, get: () => parseConfig('site-config')},
+            page: {configurable: true, get: () => parseConfig('config-diff')}
+        })
+        Object.assign(api, {
+            saveToLocal: saveToLocal,
+            loadStyle: (url, options = {}) => loadResource(url, href => {
+                const link = document.createElement('link')
+                link.rel = 'stylesheet'
+                link.href = href
+                if (options.id) link.id = options.id
+                return link
+            }),
+            loadScript: (url, options = {}) => {
+              if (url.includes('barrage')) api.installLegacyAdapter()
+              return loadResource(url, src => {
+                const script = document.createElement('script')
+                script.src = src
+                script.async = options.async !== false
+                Object.entries(options.attributes || {}).forEach(([key, value]) => script.setAttribute(key, value))
+                return script
+              })
+            },
+            addGlobalFn: (key, fn, name = false, parent = window) => {
+                const globalFn = parent.globalFn || {}
+                const keyObj = globalFn[key] || {}
+
+                if (name && keyObj[name]) return
+
+                name = name || Object.keys(keyObj).length
+                keyObj[name] = fn
+                globalFn[key] = keyObj
+                parent.globalFn = globalFn
+            },
+            addEventListenerPjax: (ele, event, fn, option = false) => {
+              ele.addEventListener(event, fn, option)
+              api.addGlobalFn('pjax', () => {
+                  ele.removeEventListener(event, fn, option)
+              })
+            },
+            diffDateFormat: (selector) => {
+                selector.forEach(item => {
+                    const date = new Date(item.getAttribute('datetime') || item.textContent);
+                    item.textContent = (date.getMonth() + 1).toString()+'/'+date.getDate().toString();
+                });
+            },
+        })
+        api.getCSS = (url, id = false) => api.loadStyle(url, {id})
+        api.getScript = (url, attr = {}) => api.loadScript(url, {attributes: attr})
+        api.on = (name, handler) => {
+            const eventName = 'solitude:' + name
+            document.addEventListener(eventName, handler)
+            return () => document.removeEventListener(eventName, handler)
+        }
+        api.navigate = url => api.pjax?.loadUrl ? api.pjax.loadUrl(url) : window.location.assign(url)
+    })()</script><!-- theme--><script>initTheme = () => {
+    let isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const cachedMode = Solitude.saveToLocal.get('theme');
+    if (cachedMode === undefined) {
+        const nowMode =
+            isDarkMode ? 'dark' : 'light'
+        document.documentElement.setAttribute('data-theme', nowMode);
+    } else {
+        document.documentElement.setAttribute('data-theme', cachedMode);
+    }
+    Solitude.rightMenu?.mode(cachedMode === 'dark' && isDarkMode)
+}
+initTheme()</script><template id="site-config">{"root":"/","algolia":null,"localsearch":{"preload":false,"path":"/search.xml"},"runtime":"2023-04-20 00:00:00","lazyload":{"enable":true,"error":"/img/default.avif"},"copyright":false,"highlight":{"limit":200,"expand":true,"copy":true,"syntax":"highlight.js"},"friend_links":{"async":false,"path":"/links.json","total":0,"placeholder":"","default_avatar":"/img/default_avatar.avif","more_url":"/links/","loading":"正在加载友链...","error":"友链加载失败，请稍后重试。","retry":"重新加载","random":"点击前往按钮进入随机一个友链，不保证跳转网站的安全性和可用性。本次随机到的是本站友链：⌈ ${name} ⌋","to":"前往","more":"更多","default_sort":"默认排序","random_sort":"随机排序","sort_label":"切换排序方式","scroll_left":"向左滚动","scroll_right":"向右滚动"},"random_posts":["2026/11/01/死区与死区补偿/","2024/08/28/Docker部署+宝塔SSL教程/","2024/08/28/基于TG搭建无限容量网盘/","2024/08/28/E5相关/","2024/08/28/CC 抢购脚本/","2024/08/28/ESXI安装群晖/","2024/08/28/ESXI用ssh修改ip/","2024/08/28/Typech博客搭建教程/","2024/08/28/hello-world/","2024/08/28/修改vps的ssh端口/","2024/08/28/VPS库存监控安装/","2024/08/28/TG的API获取教程/","2024/08/28/R探长/","2024/08/28/vps群晖备份教程/","2024/08/28/宝塔搭建typecho博客教程/","2024/08/28/宝塔nginx反代支持websocket/","2024/08/28/阿里云轻量应用服务器DD系统/","2024/08/28/宝塔搭建typecho教程/","2024/08/28/网站cname接入CloudFlare的超级详细教程/","2021/07/22/哪吒监控面板搭建/","2020/09/14/宝塔面板安装教程/"],"randomlink":false,"feature_modules":{"search":"local","post_ai":false,"friend_links":false,"music":false,"right_menu":false,"translate":true,"covercolor":false},"lang":{"theme":{"dark":"已切换至深色模式","light":"已切换至浅色模式"},"copy":{"success":"复制成功","error":"复制失败"},"backtop":"返回顶部","time":{"day":"天前","hour":"小时前","just":"刚刚","min":"分钟前","month":"个月前"},"day":" 天","f12":"开发者模式已打开，请遵循GPL协议。","totalk":"无需删除空行，直接输入评论即可","search":{"empty":"找不到你查询的内容：${query}","hit":"找到 ${hits} 条结果，用时 ${time} 毫秒","placeholder":"输入关键词快速查找","count":"共 \u003cb>${count}\u003c/b> 条结果。","loading":"搜索中..."}},"aside":{"state":{"morning":"✨ 早上好，新的一天开始了","noon":"🍲 午餐时间","afternoon":"🌞 下午好","night":"早点休息","goodnight":"晚安 😴"},"witty_words":[],"witty_comment":{"prefix":"好久不见，","back":"欢迎再次回来，"}},"covercolor":{"enable":false,"mode":"local","api":"https://api.qjqq.cn/api/Imgcolor?img=","time":43200000},"comment":false,"lightbox":"mediumZoom","right_menu":false,"translate":{"translateDelay":0,"defaultEncoding":2},"lure":false,"expire":false}</template><template id="config-diff">{"is_post":true,"is_page":false,"is_home":false,"page":"post","toc":true,"comment":false,"ai_text":false,"color":false}</template><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Xin 的博客" type="application/atom+xml">
+<link rel="stylesheet" href="/css/doraemon.css?v=20261129-editorial-v2"></head><body id="body"><div><canvas id="universe"></canvas></div><div id="console"><div class="console-content"><div class="console-card-group" data-solitude-action="onConsoleCardGroupClick" data-solitude-event="true"><div class="console-card-group-right"><div class="console-card tags" data-solitude-action="hideConsole"><div class="card-content"><div class="author-content-item-tips">标签</div><div class="author-content-item-title">寻找感兴趣的领域</div></div><div class="card-tag-cloud"><a href="/tags/%E5%AE%9D%E5%A1%94/">宝塔<sup>7</sup></a><a href="/tags/Docker/">Docker<sup>4</sup></a><a href="/tags/Nginx/">Nginx<sup>2</sup></a><a href="/tags/SSL%E8%AF%81%E4%B9%A6/">SSL证书<sup>3</sup></a><a href="/tags/VPS/">VPS<sup>11</sup></a><a href="/tags/ESXi/">ESXi<sup>2</sup></a><a href="/tags/SSH/">SSH<sup>3</sup></a><a href="/tags/%E7%BE%A4%E6%99%96/">群晖<sup>2</sup></a><a href="/tags/%E5%BE%AE%E8%BD%AFE5/">微软E5<sup>1</sup></a><a href="/tags/Telegram/">Telegram<sup>3</sup></a><a href="/tags/%E8%84%9A%E6%9C%AC/">脚本<sup>4</sup></a><a href="/tags/%E7%9B%91%E6%8E%A7/">监控<sup>2</sup></a><a href="/tags/Hexo/">Hexo<sup>1</sup></a><a href="/tags/Typecho/">Typecho<sup>3</sup></a><a href="/tags/Cloudflare/">Cloudflare<sup>1</sup></a><a href="/tags/%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6/">电机控制<sup>1</sup></a><a href="/tags/%E6%AD%BB%E5%8C%BA%E8%A1%A5%E5%81%BF/">死区补偿<sup>1</sup></a><a href="/tags/%E9%80%86%E5%8F%98%E5%99%A8/">逆变器<sup>1</sup></a><a href="/tags/PWM/">PWM<sup>1</sup></a><a href="/tags/%E7%94%B5%E5%8A%9B%E7%94%B5%E5%AD%90/">电力电子<sup>1</sup></a><a href="/tags/%E6%8E%A7%E5%88%B6%E7%AE%97%E6%B3%95/">控制算法<sup>1</sup></a></div></div><div class="console-card history" data-solitude-action="hideConsole"><ul class="card-archive-list"><li class="item"><a href="/archives/2026/11/"><span class="date">2026/11</span><div class="count-group"><span class="count">1</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2024/08/"><span class="date">2024/08</span><div class="count-group"><span class="count">18</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2021/07/"><span class="date">2021/07</span><div class="count-group"><span class="count">1</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2020/09/"><span class="date">2020/09</span><div class="count-group"><span class="count">1</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/"><span class="date">全部文章</span><div class="count-group"><span class="count">21</span><span class="unit">篇</span></div></a></li></ul></div></div></div><div class="button-group"><div class="console-btn-item"><span class="darkmode_switchbutton" data-solitude-action="toggleTheme" title="昼夜切换" heotip="昼夜切换"><i class="solitude fas fa-circle-half-stroke"></i></span></div><div class="console-btn-item" id="consoleHideAside"><span class="asideSwitch" data-solitude-action="switchHideAside" title="边栏显示控制" heotip="边栏显示控制"><i class="solitude fas fa-arrows-left-right-to-line"></i></span></div></div></div><div class="console-mask" data-solitude-action="hideConsole"></div></div><div id="sidebar" style="zoom: 1;"><div id="menu-mask" style="display: none;"></div><div id="sidebar-menus"><div class="site-data"><div class="data-item is-center"><div class="data-item-link"><a href="/archives/"><div class="headline">文章</div><div class="length-num">21</div></a></div></div><div class="data-item is-center"><div class="data-item-link"><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div></div><div class="data-item is-center"><div class="data-item-link"><a href="/tags/"><div class="headline">标签</div><div class="length-num">21</div></a></div></div></div><span class="sidebar-menu-item-title">功能</span><div class="sidebar-menu-item"><span class="darkmode_switchbutton menu-child" data-solitude-action="toggleTheme"><i class="solitude fas fa-circle-half-stroke"></i><span>显示模式</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><span>首页</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span>文章</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="solitude  fas fa-folder-closed"></i><span>归档</span></a></li><li><a class="site-page child" href="/categories/"><i class="solitude  fas fa-clone"></i><span>分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="solitude  fas fa-tags"></i><span>标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://phxin.top/"><span>主站</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://vps.phxin.top/"><span>探针</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><span>关于</span></a></div></div><span class="sidebar-menu-item-title">标签</span><div class="card-tags"><div class="card-tag-cloud"><a href="/tags/%E5%AE%9D%E5%A1%94/">宝塔<sup>7</sup></a><a href="/tags/Docker/">Docker<sup>4</sup></a><a href="/tags/Nginx/">Nginx<sup>2</sup></a><a href="/tags/SSL%E8%AF%81%E4%B9%A6/">SSL证书<sup>3</sup></a><a href="/tags/VPS/">VPS<sup>11</sup></a><a href="/tags/ESXi/">ESXi<sup>2</sup></a><a href="/tags/SSH/">SSH<sup>3</sup></a><a href="/tags/%E7%BE%A4%E6%99%96/">群晖<sup>2</sup></a><a href="/tags/%E5%BE%AE%E8%BD%AFE5/">微软E5<sup>1</sup></a><a href="/tags/Telegram/">Telegram<sup>3</sup></a><a href="/tags/%E8%84%9A%E6%9C%AC/">脚本<sup>4</sup></a><a href="/tags/%E7%9B%91%E6%8E%A7/">监控<sup>2</sup></a><a href="/tags/Hexo/">Hexo<sup>1</sup></a><a href="/tags/Typecho/">Typecho<sup>3</sup></a><a href="/tags/Cloudflare/">Cloudflare<sup>1</sup></a><a href="/tags/%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6/">电机控制<sup>1</sup></a><a href="/tags/%E6%AD%BB%E5%8C%BA%E8%A1%A5%E5%81%BF/">死区补偿<sup>1</sup></a><a href="/tags/%E9%80%86%E5%8F%98%E5%99%A8/">逆变器<sup>1</sup></a><a href="/tags/PWM/">PWM<sup>1</sup></a><a href="/tags/%E7%94%B5%E5%8A%9B%E7%94%B5%E5%AD%90/">电力电子<sup>1</sup></a><a href="/tags/%E6%8E%A7%E5%88%B6%E7%AE%97%E6%B3%95/">控制算法<sup>1</sup></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav class="show" id="nav" data-solitude-action="onNavBlankClickCloseConsole" data-solitude-event="true"><div id="nav-group"><div id="blog_name"><a href="/" title="返回博客主页" id="site-name" heotip="返回博客主页"><span class="title">Xin 的博客</span><i class="solitude fas fa-home"></i></a></div><div id="page-name-mask"><div id="page-name"><a id="page-name-text" data-solitude-action="toTop" title="返回顶部" heotip="返回顶部">死区与死区补偿：每个开关周期到底补了什么（10 张图解）</a></div></div><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><span>首页</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span>文章</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="solitude  fas fa-folder-closed"></i><span>归档</span></a></li><li><a class="site-page child" href="/categories/"><i class="solitude  fas fa-clone"></i><span>分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="solitude  fas fa-tags"></i><span>标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://phxin.top/"><span>主站</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://vps.phxin.top/"><span>探针</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><span>关于</span></a></div></div></div><div id="nav-left"></div><div id="nav-right"><div class="nav-button" id="randomPost_button"><a class="site-page" data-solitude-action="randomPost" data-solitude-prevent="true" title="随机一篇文章" heotip="随机一篇文章" href="javascript:void(0);"><i class="solitude fas fa-dice-d6"></i></a></div><div class="nav-button" id="search-button"><a class="site-page social-icon search" href="javascript:void(0);" title="搜索" heotip="搜索"><i class="solitude fas fa-magnifying-glass"></i></a></div><div class="nav-button" id="nav-totop" data-solitude-action="toTop" title="返回顶部" heotip="返回顶部"><a class="totopbtn"><i class="solitude fas fa-arrow-up"></i><span id="percent">0</span></a></div><div id="toggle-menu"><a class="site-page"><i class="solitude fas fa-bars"></i></a></div></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><div id="post-firstinfo"><div class="meta-firstline"><a class="post-meta-original" title="该文章为原创文章，注意版权协议">原创</a><span class="post-meta-categories"><a class="post-meta-categories" href="/categories/">AI工具</a></span><div class="tag_share"><div class="post-meta__tag-list"><span class="post-meta__tags"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>AI Agent</span></span><span class="post-meta__tags"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>多 Agent</span></span><span class="post-meta__tags"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>AI编程</span></span><span class="post-meta__tags"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>Agent编排</span></span><span class="post-meta__tags"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>开发工具</span></span></div></div></div></div><h1 class="post-title">多 Agent 编码工作台怎么选？Orca、T3 Code、Paseo、Traycer 等工具科普与选型指南</h1><div id="post-meta"><div class="meta-secondline"><span class="post-meta-date"><time datetime="2026-12-09">2026-12-09</time></span></div></div></div><div class="post-radius-bottom"></div><article class="post-content article-container"><div class="agent-workbench-post">
+<style>
+.agent-workbench-post{font-size:16px;line-height:1.9;color:var(--efu-fontcolor,#334155)}
+.agent-workbench-post h2{margin:2.4em 0 .9em;padding-bottom:.48em;border-bottom:1px solid var(--efu-card-border,#e5eaf1);font-size:1.55em;line-height:1.45}
+.agent-workbench-post h3{margin:1.8em 0 .7em;font-size:1.2em}
+.agent-workbench-post p{margin:1em 0}
+.agent-workbench-post img{max-width:100%;height:auto;border-radius:12px}
+.agent-workbench-post .agent-figure{margin:1.6em auto;text-align:center}
+.agent-workbench-post .agent-figure img{display:block;margin:0 auto;max-height:620px;object-fit:contain}
+.agent-workbench-post .agent-figure figcaption{margin-top:.65em;color:var(--efu-secondtext,#64748b);font-size:.88em}
+.agent-workbench-post .agent-table-wrap{width:100%;overflow-x:auto;margin:1.2em 0}
+.agent-workbench-post table{border-collapse:collapse;width:100%;font-size:.92em;min-width:620px}
+.agent-workbench-post th,.agent-workbench-post td{border:1px solid var(--efu-card-border,#dbe3ed);padding:.7em .85em;text-align:left}
+.agent-workbench-post th{background:var(--efu-secondbg,#f3f6fa);font-weight:700}
+.agent-workbench-post blockquote{margin:1.2em 0;padding:.65em 1.1em;border-left:4px solid var(--efu-main,#3979cb);background:var(--efu-secondbg,#f4f7fb);border-radius:0 10px 10px 0}
+.agent-workbench-post blockquote p:first-child{margin-top:.2em}
+.agent-workbench-post blockquote p:last-child{margin-bottom:.2em}
+.agent-workbench-post li{margin:.42em 0}
+.agent-workbench-post a{overflow-wrap:anywhere}
+.agent-workbench-post hr{border:0;border-top:1px solid var(--efu-card-border,#e5eaf1);margin:2em 0}
+.agent-workbench-post code{padding:.12em .35em;border-radius:5px;background:var(--efu-secondbg,#f2f5f9);font-size:.9em}
+</style>
+<figure class="agent-figure"><img src="/images/agent-workbench-202612/cover.svg" alt="多 Agent 编码工作台：一个任务由多个 Agent 分工完成" loading="lazy"><figcaption>多 Agent 编码工作台：一个任务由多个 Agent 分工完成</figcaption></figure>
+<p>最近一段时间，除了 Claude Code、Codex、Gemini CLI、OpenCode 这些 AI 编程 Agent，还出现了一批新的桌面工作台和编排工具，例如 <strong>Orca、T3 Code、Paseo、Traycer、Emdash</strong>。它们希望解决一个新问题：当一个 AI 已经能写代码，为什么还需要同时管理多个 AI？多个 Agent 能不能像一个开发小组一样分工、沟通、互相检查，最后一起交付一个项目？</p>
+<p>这篇文章就围绕这类工具做一次科普和横向比较。重点不是评出一个绝对第一名，而是弄清楚它们分别解决什么问题，以及 Windows、VS Code、远程服务器和不同开发习惯下应该怎么选。</p>
+<span id="more"></span>
+<blockquote><p><strong>资料核验日期：2026 年 12 月 8 日。</strong> 这类项目更新很快，功能、支持的 Agent 和安装方式都可能变化。文中优先引用项目官网、官方文档和官方 GitHub 仓库；安装前请再查看对应项目的最新说明。</p></blockquote>
+<h2 id="agent-section-1">一、先弄明白：模型、Agent、工作台和编排器不是一回事</h2>
+<p>这些名称经常被放在一起讨论，但实际处于不同层次：</p>
+<figure class="agent-figure"><img src="/images/agent-workbench-202612/layers.svg" alt="从模型到多 Agent 工作台的分层关系" loading="lazy"><figcaption>从模型到多 Agent 工作台的分层关系</figcaption></figure>
+<ul><li><strong>模型（Model）</strong>：负责理解和生成内容，例如 GPT、Claude、Gemini、DeepSeek 等。模型本身不一定知道如何操作你的电脑或工程目录。</li><li><strong>编码 Agent（Agent / Harness）</strong>：把模型和工具连接起来，让它能读取项目文件、编辑代码、运行测试、调用终端。例如 Claude Code、Codex CLI、OpenCode 等。</li><li><strong>多 Agent 工作台（Workbench / ADE）</strong>：把多个编码 Agent 放到统一界面里，管理任务、终端、文件、Git Worktree、Diff 和远程机器。Orca、T3 Code、Paseo、Traycer、Emdash 属于这一类。</li><li><strong>Agent 编排平台（Orchestrator / Framework）</strong>：更关注如何拆解任务、组织依赖、分配 Agent、保存执行状态、失败重试和自动验收。Gas City 属于更偏工程化、平台化的路线。</li></ul>
+<p>所以，安装 Orca 或 T3 Code，并不意味着免费获得了 Claude、GPT 或 Codex 的模型额度。大多数工作台采用 <strong>Bring Your Own Agent / Subscription</strong> 的方式：你需要自己安装、登录或配置对应的编码 Agent，并承担模型调用费用或订阅额度。</p>
+<h2 id="agent-section-2">二、多 Agent 到底怎样协作？</h2>
+<p>最常见的误解是：同时打开四个 AI 聊天窗口，就等于拥有了一个多 Agent 团队。严格来说，这只是“并行运行”。真正能提高效率的协作，还需要任务分工、工作区隔离、信息传递和结果验收。</p>
+<figure class="agent-figure"><img src="/images/agent-workbench-202612/workflow.svg" alt="多 Agent 协作流程：拆解、并行、隔离、审查和合并" loading="lazy"><figcaption>多 Agent 协作流程：拆解、并行、隔离、审查和合并</figcaption></figure>
+<h3 id="agent-section-2-1">1. 并行运行</h3>
+<p>把一个大任务拆成若干相对独立的小任务，例如：一个 Agent 分析现有架构，一个 Agent 编写单元测试，一个 Agent 实现相对独立的功能。多个 Agent 同时工作，减少排队等待。</p>
+<h3 id="agent-section-2-2">2. 工作区隔离：Git Worktree</h3>
+<p>这是多 Agent 编码工具很重要的基础能力。Git Worktree 可以让同一个 Git 仓库同时存在多个工作目录，每个目录对应自己的分支。不同 Agent 在不同 Worktree 中修改代码，能显著降低互相覆盖文件的风险。</p>
+<p>但 Worktree 并不意味着冲突自动消失：多个 Agent 仍可能修改同一接口、同一数据结构，最终合并时依然需要解决冲突并运行测试。</p>
+<h3 id="agent-section-2-3">3. Agent 之间的信息传递</h3>
+<p>更进一步的工具允许 Agent 互相发送消息、请求评审或移交任务。例如开发 Agent 可以要求测试 Agent 检查接口，再根据测试反馈修复代码。这个能力通常称为 Agent-to-Agent Communication 或 Delegation。</p>
+<h3 id="agent-section-2-4">4. 任务状态和最终验收</h3>
+<p>任务需要有持久化记录，知道谁负责、依赖什么、当前执行到哪里、是否完成、是否通过测试。任务完成也不等于代码正确，仍然需要检查 Diff、执行构建和测试，必要时由人来批准合并。</p>
+<h2 id="agent-section-3">三、主流多 Agent 工作台和项目介绍</h2>
+<h3 id="agent-section-3-1">1. Orca：功能比较完整的 Agent 开发环境</h3>
+<figure class="agent-figure"><img src="https://media.orca.dev/docs/posters/orca-split-screen.jpg" alt="Orca 官方界面截图" loading="lazy"><figcaption>Orca 官方界面截图</figcaption></figure>
+<p><strong>项目定位：</strong> Orca 是开源的 Agent Development Environment（ADE），可以把 Claude Code、Codex、Gemini CLI、OpenCode、Cursor CLI 等编码 Agent 放在同一个桌面开发环境中并行运行。官方仓库是 <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener noreferrer">stablyai/orca</a>，官网是 <a href="https://orca.dev/" target="_blank" rel="noopener noreferrer">orca.dev</a>。</p>
+<p><strong>主要特色：</strong></p>
+<ul><li>每个任务可以使用独立 Git Worktree、Agent 终端和浏览器工作区。</li><li>支持 Chat 和原始 CLI 终端两种交互方式，并能在工作过程中切换。</li><li>主 Agent 可以拆解较大任务，启动 Worker Agent，再汇总执行结果。</li><li>提供代码 Diff、行级评论、Git 操作和 PR 工作流。</li><li>支持 SSH 远程主机、自托管 Orca Server，以及远程开发环境。</li><li>还提供 Orca Bots，可以从 Slack、Linear、GitHub 或 Webhook 等入口触发自动化任务，并通过手机跟进。</li></ul>
+<p><strong>优点：</strong> 功能覆盖面广，适合已经在使用多个编码 Agent、需要同时管理多个项目和分支的开发者。远程主机、代码审查和自动化能力也比较完整。官方提供 Windows、macOS 和 Linux 桌面版本，Windows 用户可以直接体验。</p>
+<p><strong>需要注意：</strong> Orca 更偏向专业软件开发工作流，不是面向所有生活场景的通用个人助理。它不会替你提供模型订阅；多个 Agent 并行也会带来额外的 Token 消耗、代码审查和合并成本。功能迭代较快，建议先熟悉 Worktree 和权限管理，再把自动化任务放大。</p>
+<p>适合：<strong>Windows / macOS / Linux 桌面开发者；已经在用 Claude Code、Codex 等多个 Agent；希望把并行开发、代码审查和远程任务放在一个界面中。</strong></p>
+<p>官方资料：<a href="https://orca.dev/" target="_blank" rel="noopener noreferrer">官网</a> ｜ <a href="https://orca.dev/docs" target="_blank" rel="noopener noreferrer">文档</a> ｜ <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+<h3 id="agent-section-3-2">2. T3 Code：把不同编码 Agent 统一到一个控制中心</h3>
+<figure class="agent-figure"><img src="https://t3.codes/updated-screenshot.webp" alt="T3 Code 官方界面截图" loading="lazy"><figcaption>T3 Code 官方界面截图</figcaption></figure>
+<p><strong>项目定位：</strong> T3 Code 将自己定位为 coding agents 的开源 control plane（控制平面）。它不是从零实现一个新的编码 Agent，而是管理你已经安装在电脑或服务器上的 Claude Code、Codex、OpenCode、Gemini 相关工具及其他兼容 Agent。官网：<a href="https://t3.codes/" target="_blank" rel="noopener noreferrer">t3.codes</a>，代码仓库：<a href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener noreferrer">pingdotgg/t3code</a>。</p>
+<p><strong>主要特色：</strong></p>
+<ul><li>用统一的 Thread 管理项目任务和对话，可以在不同 Provider / Agent 之间切换。</li><li>支持并行 Agent；既可以使用 Provider 自带的 Subagent，也可以通过 T3 的委派机制创建独立子任务。</li><li>T3 委派的子 Agent 可以选择不同 Provider / Model，并可选择独立 Worktree 或关联机器。</li><li>提供 Diff、文件编辑、终端、浏览器预览、GitHub / GitLab 等代码托管协作能力。</li><li>桌面、Web 和移动端可以连接运行 Agent 的 Host；代码和主要执行过程保留在自己的 Host 上。</li><li>有后台服务能力，适合把一台开发机或服务器作为长期运行的 Agent Host。</li></ul>
+<p><strong>优点：</strong> 对多模型用户比较友好。你可以把它理解成一个统一的任务控制台，不必为每个编码 Agent 单独维护一套界面。它的子 Agent 委派能力也比简单的多终端管理更进一步。</p>
+<p><strong>需要注意：</strong> T3 Code 主要管理已有的编码 Agent，本身不是模型服务，也不以本地模型推理为主要方向。运行 Agent 的 Host 需要保持在线；如果要使用 Git 分支、隔离 Worktree 和完整 Diff，项目最好本身就是 Git 仓库。</p>
+<p>适合：<strong>经常切换 Claude Code、Codex、OpenCode 等工具；希望一处管理多个 Thread 和子 Agent；同时希望从手机或浏览器远程查看开发任务的用户。</strong></p>
+<p>官方资料：<a href="https://t3.codes/" target="_blank" rel="noopener noreferrer">官网</a> ｜ <a href="https://t3.codes/docs" target="_blank" rel="noopener noreferrer">用户指南</a> ｜ <a href="https://t3.codes/docs/subagents" target="_blank" rel="noopener noreferrer">Subagents 与任务委派</a> ｜ <a href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+<h3 id="agent-section-3-3">3. Paseo：强调自托管、跨设备和 Agent 自主协作</h3>
+<figure class="agent-figure"><img src="https://paseo.sh/hero-mockup.png" alt="Paseo 官方项目界面示意" loading="lazy"><figcaption>Paseo 官方项目界面示意</figcaption></figure>
+<p><strong>项目定位：</strong> Paseo 是开源的 Agentic Development Environment，提供桌面、Web、手机和 CLI 等入口。Agent 在你自己的机器上运行，你可以从不同设备连接同一个开发环境。官网：<a href="https://paseo.sh/" target="_blank" rel="noopener noreferrer">paseo.sh</a>，仓库：<a href="https://github.com/getpaseo/paseo" target="_blank" rel="noopener noreferrer">getpaseo/paseo</a>。</p>
+<p><strong>主要特色：</strong></p>
+<ul><li>多个 Agent 可以同时处理不同任务，每个任务拥有独立 Worktree。</li><li>除了并行运行，Paseo 还提供内置 Orchestration：Agent 可以创建 Worktree、启动其他 Agent，并与其他 Agent 对话。</li><li>同一个工作区集合编辑器、终端、Diff、Pull Request 和浏览器预览。</li><li>可以运行在桌面，也可以使用 Server / CLI 或 Docker 部署到服务器、NAS 和 Homelab。</li><li>支持手机连接和远程跟进任务；使用端到端加密中继或自己的 VPN / Tailscale 网络连接。</li></ul>
+<p><strong>优点：</strong> 自托管路线比较清晰，适合有 Debian、VPS、NAS 或家庭服务器的用户。桌面和移动端体验是一个整体，Agent 的跨 Provider 协作也是它的重点。</p>
+<p><strong>需要注意：</strong> Docker 镜像提供的是 Paseo 服务和 Web 界面，并不会自动替你装好 Claude Code、Codex 等所有 Agent CLI；需要根据自己的模型服务和工具链补齐运行环境。自托管也意味着你要负责访问控制、密码、反向代理和更新。</p>
+<p>适合：<strong>希望把 Agent 放在 Debian / VPS / NAS 上长期运行，并用 Windows、浏览器或手机远程操作；重视自托管和 Agent 之间协作的用户。</strong></p>
+<p>官方资料：<a href="https://paseo.sh/" target="_blank" rel="noopener noreferrer">官网</a> ｜ <a href="https://paseo.sh/docs" target="_blank" rel="noopener noreferrer">Getting Started</a> ｜ <a href="https://paseo.sh/docs/why" target="_blank" rel="noopener noreferrer">Why Paseo</a> ｜ <a href="https://github.com/getpaseo/paseo" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+<h3 id="agent-section-3-4">4. Traycer：以 Task、规格说明和开发产物为中心</h3>
+<figure class="agent-figure"><img src="https://traycer.ai/home/feature-parallel-agents.webp" alt="Traycer 官方多 Agent 任务编排示意图" loading="lazy"><figcaption>Traycer 官方多 Agent 任务编排示意图</figcaption></figure>
+<p><strong>项目定位：</strong> Traycer 是开源桌面 Agent 工作区。和以聊天 Thread 为核心的工具相比，它更突出 Task：一个任务会关联需求规格、票据、故事、代码修改和 Review 等持续性产物。官网：<a href="https://traycer.ai/" target="_blank" rel="noopener noreferrer">traycer.ai</a>，仓库：<a href="https://github.com/traycerai/traycer" target="_blank" rel="noopener noreferrer">traycerai/traycer</a>。</p>
+<p><strong>主要特色：</strong></p>
+<ul><li>多个编码 Agent 可以围绕同一个 Task 并行工作，每个 Agent 使用独立 Git Worktree。</li><li>Agent 之间可以发送消息、请求问题澄清、申请 Review 或移交任务。</li><li>Specs、Tickets、Stories 和 Reviews 等产物不会只留在某一次聊天记录中。</li><li>支持远程 Host，桌面、iOS 和 Android 可以跟进同一任务；移动端主要用于查看和控制，不负责承载 Agent Host。</li><li>支持多个常见编码 Agent 和模型提供方。</li></ul>
+<p><strong>优点：</strong> 适合有明确需求、规格说明、任务拆分和评审流程的软件项目。它把“做什么、为什么做、怎么验收”放在比较重要的位置，有利于减少多 Agent 协作时的上下文丢失。</p>
+<p><strong>需要注意：</strong> 如果只是临时让两个 Agent 分别改几个文件，Task / Spec 体系可能略显正式。团队级协作和个人使用的功能边界、收费方式，应以官网当前计划为准。</p>
+<p>适合：<strong>希望把需求分析、设计、开发、测试和 Review 串在一个任务里的用户；比较重视过程文档和任务追踪的团队。</strong></p>
+<p>官方资料：<a href="https://traycer.ai/" target="_blank" rel="noopener noreferrer">官网</a> ｜ <a href="https://traycer.ai/about" target="_blank" rel="noopener noreferrer">About Traycer</a> ｜ <a href="https://github.com/traycerai/traycer" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+<h3 id="agent-section-3-5">5. Emdash Classic：偏向任务管理和自动化的桌面工作台</h3>
+<figure class="agent-figure"><img src="https://emdash.com/media/docs/ADE.png" alt="Emdash 官方桌面应用截图" loading="lazy"><figcaption>Emdash 官方桌面应用截图</figcaption></figure>
+<p><strong>项目定位：</strong> Emdash Classic 是开源桌面应用，用于并行运行编码 Agent、管理任务、查看 Diff 和运行开发预览。官方文档列出了多种 CLI Agent Provider，也支持定时任务、内置浏览器、Prompt / Skills / MCP Server 管理。</p>
+<p><strong>主要特色：</strong></p>
+<ul><li>每个 Agent 任务放在独立 Worktree 中。</li><li>可安排重复或定时的 Agent 工作，并查看执行历史。</li><li>内置浏览器用于预览本地或远程开发服务。</li><li>可以从 GitHub、Linear、Jira、Notion、Asana 等来源导入工作项。</li><li>支持远程机器和 SSH 开发。</li></ul>
+<p><strong>优点：</strong> 工作流比较直观，任务、自动化、浏览器预览和 Diff 集中在一个界面，对希望把日常重复开发工作交给 Agent 的用户有吸引力。</p>
+<p><strong>需要注意：</strong> 截至资料核验日，官方文档明确区分了 Emdash Classic 和 Emdash 2.0：Classic 仍然可用并继续接收维护修复，但新的产品开发已经转向云端团队版 Emdash 2.0。新用户在投入长期使用前，要先确认自己想使用的是开源 Classic，还是新的云端产品。</p>
+<p>适合：<strong>希望用桌面界面管理并行任务、定时任务和开发预览，且接受 Classic 与 2.0 产品路线区别的用户。</strong></p>
+<p>官方资料：<a href="https://emdash.com/classic" target="_blank" rel="noopener noreferrer">Emdash Classic</a> ｜ <a href="https://emdash.com/docs" target="_blank" rel="noopener noreferrer">官方文档</a> ｜ <a href="https://github.com/generalaction/emdash" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+<h3 id="agent-section-3-6">6. Gas City：不是普通桌面工作台，而是构建 AI 软件工厂的编排平台</h3>
+<figure class="agent-figure"><img src="/images/agent-workbench-202612/gas-city-flow.svg" alt="Gas City 的多 Agent 软件工厂概念示意" loading="lazy"><figcaption>Gas City 的多 Agent 软件工厂概念示意</figcaption></figure>
+<p><strong>项目定位：</strong> Gas City 是面向多 Agent 编码工作流的开源编排平台 / SDK。它把一个复杂工作拆成任务节点，再根据依赖关系让多个 Agent 并行执行，并用持久化状态记录进度。它与 Gas Town 生态相关，但不是一个普通桌面 Agent 管理器。</p>
+<p><strong>主要特色：</strong></p>
+<ul><li>用 Formula 描述一项工作应该怎样被拆分和执行。</li><li>用 Beads 等持久化任务记录保存工作状态，避免任务只存在于某个聊天上下文里。</li><li>根据任务依赖关系分配可执行工作，允许多个 Agent 并行运行。</li><li>可以在关键节点设置依赖和 Review Gate，失败时按流程重试。</li><li>支持按计划或事件触发任务，面向长期运行的自动化开发流程。</li></ul>
+<p><strong>优点：</strong> 它关注的是如何构建一套可重复、可观测、能持续运行的软件开发流水线，而不是简单地打开多个 AI 窗口。对想深入研究 Agent 编排的人很有价值。</p>
+<p><strong>需要注意：</strong> 它更适合熟悉命令行、Git、任务建模和自动化流程的开发者。普通用户如果只是想在 Windows 上同时开几个 Agent，直接从 Gas City 入门会有些重。</p>
+<p>适合：<strong>有明确自动化开发目标、希望构建长期运行的多 Agent 任务流水线，或打算研究 Agent Orchestration 架构的开发者。</strong></p>
+<p>官方资料：<a href="https://github.com/gastownhall/gascity" target="_blank" rel="noopener noreferrer">Gas City GitHub</a> ｜ <a href="https://github.com/gastownhall/gascity/blob/main/docs/getting-started/how-gas-city-works.md" target="_blank" rel="noopener noreferrer">How Gas City Works</a> ｜ <a href="https://github.com/gastownhall/gastown" target="_blank" rel="noopener noreferrer">Gas Town GitHub</a></p>
+<h2 id="agent-section-4">四、横向对比：它们究竟有什么不同？</h2>
+<div class="agent-table-wrap"><table><thead><tr><th>项目</th><th>产品形态</th><th>更突出的能力</th><th>更适合谁</th><th>上手取向</th></tr></thead><tbody><tr><td>Orca</td><td>桌面 ADE</td><td>Worktree、Agent 编排、代码审查、SSH / Bots</td><td>多 Agent 专业开发</td><td>中等</td></tr><tr><td>T3 Code</td><td>Agent 控制中心</td><td>多 Provider、Thread、子 Agent 委派、远程客户端</td><td>多模型用户</td><td>中等</td></tr><tr><td>Paseo</td><td>自托管 ADE</td><td>桌面 / Web / 手机 / CLI、Agent 相互协作、Docker</td><td>Homelab / VPS 用户</td><td>中等偏高</td></tr><tr><td>Traycer</td><td>Task 工作区</td><td>Spec、Ticket、Review、Agent-to-Agent 消息</td><td>重视需求和流程的项目</td><td>中等</td></tr><tr><td>Emdash Classic</td><td>桌面 ADE</td><td>并行任务、定时自动化、浏览器预览</td><td>希望管理重复开发任务的人</td><td>中等</td></tr><tr><td>Gas City</td><td>编排平台 / SDK</td><td>任务图、持久化状态、依赖、重试和自动化</td><td>Agent 系统开发者</td><td>高</td></tr></tbody></table></div>
+<p>这张表只比较产品定位，不是对代码质量、模型效果或项目长期稳定性的排名。Agent 本身使用哪个模型、权限如何配置、项目是否容易拆分，都会影响实际效果。</p>
+<h2 id="agent-section-5">五、Windows、VS Code、Debian 服务器分别怎么选？</h2>
+<h3 id="agent-section-5-1">场景 A：Windows 桌面 + VS Code，个人开发者</h3>
+<p>优先从 <strong>Orca 或 T3 Code</strong> 二选一开始：</p>
+<ul><li>想要完整的桌面开发环境，集中看多个 Agent、终端、Worktree、Diff、代码评审和远程任务：先试 <strong>Orca</strong>。</li><li>已经习惯 Claude Code、Codex、OpenCode 等命令行工具，希望统一管理 Thread、切换 Provider、派生子 Agent：先试 <strong>T3 Code</strong>。</li><li>更在意需求文档、规格说明和多个 Agent 围绕同一个 Task 协作：再看 <strong>Traycer</strong>。</li></ul>
+<p>这些工具是独立桌面工作台，不等同于 VS Code 扩展，也不要求你放弃 VS Code。常见用法是：工作台负责调度 Agent 和管理 Worktree，VS Code 打开对应的 Worktree 目录进行人工编辑、阅读和调试。注意不要让两个编辑器同时对同一份文件做相互覆盖的修改。</p>
+<h3 id="agent-section-5-2">场景 B：Windows + 原生 Visual Studio（不是 VS Code）</h3>
+<p>如果主要使用 Visual Studio、MSVC、Windows SDK 或厂商专用工具链，也可以把 Orca / T3 Code 当作外部 Agent 控制台，而不是替换 Visual Studio。关键在于：<strong>Agent 必须运行在真正能访问项目、依赖和编译器的环境中</strong>。</p>
+<p>例如 C/C++ 工程依赖只能在 Windows 安装的编译器、驱动或厂商 SDK，那么就应让 Agent 在 Windows 主机上执行构建脚本。工作台负责理解任务、改代码和运行可自动化的命令；最终仍由 Visual Studio 或硬件调试工具完成必要的人工调试与验证。</p>
+<h3 id="agent-section-5-3">场景 C：Windows + WSL / Debian / VPS，想要远程运行</h3>
+<ul><li>希望桌面端管理 SSH 远程机器和 Worktree：可以试 <strong>Orca</strong>。</li><li>希望在 VPS / Debian 上启动常驻服务，再从桌面、浏览器或手机控制：重点看 <strong>Paseo</strong> 和 <strong>T3 Code</strong>。</li><li>希望将远程开发环境变成持续运行的 Agent 任务流水线：再研究 <strong>Gas City</strong>。</li></ul>
+<p>尤其需要注意运行环境一致性：如果代码、依赖和编译器都在 WSL 中，尽量让 Agent 也在 WSL 中运行；如果必须使用 Windows 专有的工具链，就不要把编译任务随意迁到 Linux 容器。远程运行并不等于远程机器自动拥有本机的软件环境。</p>
+<h3 id="agent-section-5-4">场景 D：只想在终端里并行跑几个 Agent</h3>
+<p>这时不一定需要完整桌面工作台。可以考虑 <a href="https://github.com/smtg-ai/claude-squad" target="_blank" rel="noopener noreferrer">Claude Squad</a> 这类终端会话管理器，或直接用 Git Worktree + tmux 管理多个 Agent 进程。它们更轻，但任务编排、Agent 之间通信和可视化审查能力通常不如完整 ADE。</p>
+<h2 id="agent-section-6">六、快速选型：按需求找到最合适的工具</h2>
+<figure class="agent-figure"><img src="/images/agent-workbench-202612/selection.svg" alt="多 Agent 开发工具选型建议" loading="lazy"><figcaption>多 Agent 开发工具选型建议</figcaption></figure>
+<div class="agent-table-wrap"><table><thead><tr><th>你的首要需求</th><th>可以优先看</th><th>原因</th></tr></thead><tbody><tr><td>Windows 上第一次体验多 Agent</td><td>Orca / T3 Code</td><td>桌面端成熟，适合先从两个 Agent 和两个 Worktree 开始</td></tr><tr><td>不同模型和编码 CLI 统一管理</td><td>T3 Code</td><td>以控制不同 Agent 和 Thread 为核心</td></tr><tr><td>希望完整桌面 ADE 和远程开发</td><td>Orca</td><td>Worktree、终端、Diff、SSH 和自动化集成度高</td></tr><tr><td>Debian / VPS / NAS 自托管</td><td>Paseo</td><td>官方提供 Server / CLI 和 Docker 部署路径</td></tr><tr><td>规格、需求、任务、Review 流程清晰</td><td>Traycer</td><td>以 Task 和持久化开发产物组织协作</td></tr><tr><td>定时重复开发任务、浏览器预览</td><td>Emdash Classic</td><td>具备任务自动化和内置浏览器，但要留意 Classic 产品路线</td></tr><tr><td>自己设计长期运行的 Agent 软件工厂</td><td>Gas City</td><td>更偏向底层编排、任务图和状态管理</td></tr><tr><td>只想要多个终端会话</td><td>Claude Squad / tmux</td><td>简单轻量，但不属于完整的协作平台</td></tr></tbody></table></div>
+<p><strong>一个简单建议：如果你现在是 Windows + VS Code 的个人开发者，不必同时安装五六个工作台。先选 Orca 或 T3 Code，建立“主任务 + 两个 Worker + 独立 Worktree + 人工 Review”的最小工作流。等真正遇到跨机器、任务文档或持续自动化需求，再考虑 Paseo、Traycer 或 Gas City。</strong></p>
+<h2 id="agent-section-7">七、使用多 Agent 前，必须知道的几个问题</h2>
+<h3 id="agent-section-7-1">1. Agent 越多，不一定越快</h3>
+<p>多个 Agent 并行会增加模型调用成本，也会增加上下文同步、结果检查和代码合并的工作量。任务之间如果存在大量依赖，强行拆给多个 Agent，反而可能拖慢进度。</p>
+<h3 id="agent-section-7-2">2. 不要让多个 Agent 同时随意修改同一份工作区</h3>
+<p>优先使用独立 Git Worktree 和分支。先拆分边界清晰的任务，约定接口，再并行实现。最后检查 Diff、运行测试、解决冲突，确认结果后再合并。</p>
+<h3 id="agent-section-7-3">3. 自动化权限要逐级开放</h3>
+<p>Agent 可能执行终端命令、修改文件、访问网络或调用 Git。刚开始建议使用受控权限，敏感操作（删除文件、推送代码、部署、改动数据库、访问生产环境）保留人工确认。不要把生产密钥、个人凭证和不必要的环境变量直接暴露给所有 Agent。</p>
+<h3 id="agent-section-7-4">4. 这些工具主要解决软件开发，不等于通用个人助理</h3>
+<p>Orca、T3 Code、Paseo、Traycer 等主要围绕代码仓库、终端、Git 和开发任务设计。它们可以通过 MCP、Webhook 或外部服务扩展，但不能因为支持多 Agent，就认为它们天然适合管理日常生活、自动收集新闻、处理个人事务。通用 Personal Agent 是相邻但不同的产品方向。</p>
+<h3 id="agent-section-7-5">5. 嵌入式项目尤其要保留硬件验证环节</h3>
+<p>对于 MCU、电机控制和汽车电子项目，Agent 可以帮助阅读代码、分析日志、生成测试、检查 MISRA 风格问题或解释控制算法，但它无法仅凭编译通过就证明电机控制功能安全。涉及 ADC 采样时序、PWM 更新、保护阈值、故障处理、扭矩输出和实车行为的改动，必须继续经过代码审查、台架测试和必要的硬件验证。AI 工作台不能替代调试器、示波器和真实测试流程。</p>
+<h2 id="agent-section-8">八、总结</h2>
+<p>多 Agent 工作台的价值，不是让你同时拥有更多聊天窗口，而是把任务拆分、环境隔离、Agent 委派、信息传递和代码审查组织成一个可管理的开发流程。</p>
+<ul><li><strong>Orca</strong>：更像完整的多 Agent 桌面开发环境。</li><li><strong>T3 Code</strong>：更像多种编码 Agent 的统一控制中心。</li><li><strong>Paseo</strong>：更强调自托管、跨设备和 Agent 自主协作。</li><li><strong>Traycer</strong>：以 Task、Spec 和开发过程产物组织团队协作。</li><li><strong>Emdash Classic</strong>：偏向并行任务、自动化和预览，但需要关注 Classic 与 2.0 的路线变化。</li><li><strong>Gas City</strong>：更接近构建长期运行的软件 Agent 工厂的底层编排平台。</li></ul>
+<p>对大多数刚开始尝试多 Agent 的个人开发者来说，从 Orca 或 T3 Code 开始就足够了。先让两个 Agent 在隔离分支里完成一项边界清晰的工作，观察效率是否真的提高，再决定是否需要更复杂的编排系统。</p>
+<hr>
+<h2 id="agent-section-9">官方项目与文档入口</h2>
+<ol><li><a href="https://orca.dev/" target="_blank" rel="noopener noreferrer">Orca 官网</a> · <a href="https://orca.dev/docs" target="_blank" rel="noopener noreferrer">Orca 文档</a> · <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener noreferrer">stablyai/orca</a></li><li><a href="https://t3.codes/" target="_blank" rel="noopener noreferrer">T3 Code 官网</a> · <a href="https://t3.codes/docs" target="_blank" rel="noopener noreferrer">T3 Code 文档</a> · <a href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener noreferrer">pingdotgg/t3code</a></li><li><a href="https://paseo.sh/" target="_blank" rel="noopener noreferrer">Paseo 官网</a> · <a href="https://paseo.sh/docs" target="_blank" rel="noopener noreferrer">Paseo 文档</a> · <a href="https://github.com/getpaseo/paseo" target="_blank" rel="noopener noreferrer">getpaseo/paseo</a></li><li><a href="https://traycer.ai/" target="_blank" rel="noopener noreferrer">Traycer 官网</a> · <a href="https://traycer.ai/about" target="_blank" rel="noopener noreferrer">Traycer About</a> · <a href="https://github.com/traycerai/traycer" target="_blank" rel="noopener noreferrer">traycerai/traycer</a></li><li><a href="https://emdash.com/classic" target="_blank" rel="noopener noreferrer">Emdash Classic</a> · <a href="https://emdash.com/docs" target="_blank" rel="noopener noreferrer">Emdash 文档</a> · <a href="https://github.com/generalaction/emdash" target="_blank" rel="noopener noreferrer">generalaction/emdash</a></li><li><a href="https://github.com/gastownhall/gascity" target="_blank" rel="noopener noreferrer">Gas City</a> · <a href="https://github.com/gastownhall/gastown" target="_blank" rel="noopener noreferrer">Gas Town</a></li></ol>
+<p><strong>配图说明：</strong> 文章中的概念图为原创 SVG；产品界面图来自各项目官网、官方文档或官方 GitHub 展示素材，主要用于功能介绍和学习参考。产品截图版权归各项目所有，更新后以官方页面为准。</p>
+</div></article><div class="post-copyright"><div class="post-copyright__author_group"><div class="post-copyright__author_img"><img class="post-copyright__author_img_front" src= "" data-lazy-src="/img/logo.png"></div><div class="post-copyright__author_name">xinintop</div><div class="post-copyright__author_desc"></div></div><div class="post-tools" id="post-tools"><div class="post-tools-left"><div id="quit-box" data-solitude-action="hideReward"></div></div></div><div class="post-copyright__notice"><span class="post-copyright-info">本文是原创文章，采用<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a>协议，完整转载请注明来自<a href="/">Xin 的博客</a></span></div></div><div class="post-tools-right"><div class="tag_share"><div class="post-meta__tag-list"><span class="post-meta__tags"><span class="tags-punctuation"><i class="solitude fas fa-hashtag"></i>AI Agent</span></span><span class="post-meta__tags"><span class="tags-punctuation"><i class="solitude fas fa-hashtag"></i>多 Agent</span></span><span class="post-meta__tags"><span class="tags-punctuation"><i class="solitude fas fa-hashtag"></i>AI编程</span></span><span class="post-meta__tags"><span class="tags-punctuation"><i class="solitude fas fa-hashtag"></i>Agent编排</span></span><span class="post-meta__tags"><span class="tags-punctuation"><i class="solitude fas fa-hashtag"></i>开发工具</span></span></div></div></div><nav class="needEndHide pagination-post" id="pagination"><div class="next-post pull-full"><a href="/2026/11/03/%E4%B8%89%E7%9B%B8%E7%94%B5%E6%9C%BAABC%E7%94%B5%E5%8E%8B%E6%96%B9%E7%A8%8B%E8%AF%A6%E8%A7%A3/"><div class="pagination-info"><div class="label">上一篇</div><div class="next_info">三相电机 ABC 电压方程详解：从磁链、电感到反电动势</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="card-content"><div class="card-info-avatar is-center"><div class="top-group"><div class="sayhi" id="sayhi" data-solitude-action="changeWittyWord"></div></div></div><div class="avatar"><img alt="头像" src= "" data-lazy-src="https://github.com/wuhu-pig.png"></div><div class="description">记录 VPS / 建站 / 折腾日常</div><div class="bottom-group"><span class="left"><div class="name">xinintop</div><div class="desc"></div></span><div class="social-icons is-center"><a class="social-icon" target="_blank" rel="noopener" href="https://phxin.top/" title="主站" heotip="主站"><i class="solitude  fas fa-house"></i></a><a class="social-icon" target="_blank" rel="noopener" href="https://vps.phxin.top/" title="探针" heotip="探针"><i class="solitude  fas fa-server"></i></a><a class="social-icon" target="_blank" rel="noopener" href="https://github.com/wuhu-pig" title="Github" heotip="Github"><i class="solitude  fab fa-github"></i></a></div></div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="solitude fas fa-bars"></i><span>文章目录</span></div><div class="toc-content" id="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#agent-section-1"><span class="toc-text">一、先弄明白：模型、Agent、工作台和编排器不是一回事</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#agent-section-2"><span class="toc-text">二、多 Agent 到底怎样协作？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#agent-section-3"><span class="toc-text">三、主流多 Agent 工作台和项目介绍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#agent-section-4"><span class="toc-text">四、横向对比：它们究竟有什么不同？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#agent-section-5"><span class="toc-text">五、Windows、VS Code、Debian 服务器分别怎么选？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#agent-section-6"><span class="toc-text">六、快速选型：按需求找到最合适的工具</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#agent-section-7"><span class="toc-text">七、使用多 Agent 前，必须知道的几个问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#agent-section-8"><span class="toc-text">八、总结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#agent-section-9"><span class="toc-text">官方项目与文档入口</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="solitude fas fa-map"></i><span>最近发布</span></div><div class="aside-list"><a class="aside-list-item" href="/2026/11/01/%E6%AD%BB%E5%8C%BA%E4%B8%8E%E6%AD%BB%E5%8C%BA%E8%A1%A5%E5%81%BF/" title="死区与死区补偿：每个开关周期到底补了什么（10 张图解）"><div class="content"><span class="title" href="/2026/11/01/%E6%AD%BB%E5%8C%BA%E4%B8%8E%E6%AD%BB%E5%8C%BA%E8%A1%A5%E5%81%BF/" title="死区与死区补偿：每个开关周期到底补了什么（10 张图解）">死区与死区补偿：每个开关周期到底补了什么（10 张图解）</span><span class="categories" href="/2026/11/01/%E6%AD%BB%E5%8C%BA%E4%B8%8E%E6%AD%BB%E5%8C%BA%E8%A1%A5%E5%81%BF/">电机控制</span></div></a><a class="aside-list-item" href="/2024/08/28/Docker%E9%83%A8%E7%BD%B2+%E5%AE%9D%E5%A1%94SSL%E6%95%99%E7%A8%8B/" title="Docker部署+宝塔SSL教程"><div class="content"><span class="title" href="/2024/08/28/Docker%E9%83%A8%E7%BD%B2+%E5%AE%9D%E5%A1%94SSL%E6%95%99%E7%A8%8B/" title="Docker部署+宝塔SSL教程">Docker部署+宝塔SSL教程</span><span class="categories" href="/2024/08/28/Docker%E9%83%A8%E7%BD%B2+%E5%AE%9D%E5%A1%94SSL%E6%95%99%E7%A8%8B/">云服务器</span></div></a><a class="aside-list-item" href="/2024/08/28/%E5%9F%BA%E4%BA%8ETG%E6%90%AD%E5%BB%BA%E6%97%A0%E9%99%90%E5%AE%B9%E9%87%8F%E7%BD%91%E7%9B%98/" title="基于TG搭建无限容量网盘"><div class="content"><span class="title" href="/2024/08/28/%E5%9F%BA%E4%BA%8ETG%E6%90%AD%E5%BB%BA%E6%97%A0%E9%99%90%E5%AE%B9%E9%87%8F%E7%BD%91%E7%9B%98/" title="基于TG搭建无限容量网盘">基于TG搭建无限容量网盘</span><span class="categories" href="/2024/08/28/%E5%9F%BA%E4%BA%8ETG%E6%90%AD%E5%BB%BA%E6%97%A0%E9%99%90%E5%AE%B9%E9%87%8F%E7%BD%91%E7%9B%98/">脚本与自动化</span></div></a><a class="aside-list-item" href="/2024/08/28/E5%E7%9B%B8%E5%85%B3/" title="E5相关"><div class="content"><span class="title" href="/2024/08/28/E5%E7%9B%B8%E5%85%B3/" title="E5相关">E5相关</span><span class="categories" href="/2024/08/28/E5%E7%9B%B8%E5%85%B3/">脚本与自动化</span></div></a><a class="aside-list-item" href="/2024/08/28/CC%20%E6%8A%A2%E8%B4%AD%E8%84%9A%E6%9C%AC/" title="CC 抢购脚本"><div class="content"><span class="title" href="/2024/08/28/CC%20%E6%8A%A2%E8%B4%AD%E8%84%9A%E6%9C%AC/" title="CC 抢购脚本">CC 抢购脚本</span><span class="categories" href="/2024/08/28/CC%20%E6%8A%A2%E8%B4%AD%E8%84%9A%E6%9C%AC/">脚本与自动化</span></div></a></div></div></div></div></main><footer id="footer"><div id="st-footer"></div><div id="footer-bar"><div class="footer-bar-links"><div class="footer-bar-left"><div class="copyright">© 2023 - 2026 By<a class="footer-bar-link" href="/" title="xinintop">xinintop</a></div><div class="beian-group"><a class="footer-bar-link" target="_blank" rel="noopener" href="https://hexo.io/" title="框架：Hexo" heotip="框架：Hexo">框架：Hexo</a><a class="footer-bar-link" target="_blank" rel="noopener" href="https://github.com/everfu/hexo-theme-solitude" title="主题：Solitude" heotip="主题：Solitude">主题：Solitude</a></div></div><div class="footer-bar-right"></div></div></div><div class="comment-barrage needEndHide"></div></footer></div><div><!-- Critical scripts loaded synchronously--><script src="/js/utils.js?v=4.0.0"></script><!-- Non-critical scripts loaded asynchronously--><script defer src="/js/third_party/waterfall.min.js?v=4.0.0"></script><script src="/pluginsSrc/pjax/pjax.min.js?v=0.2.8"></script><!-- Feature-specific scripts loaded asynchronously--><script defer src="/js/third_party/universe.min.js?v=4.0.0"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  if (typeof dark === 'function') dark();
+});
+</script><!-- UI enhancement scripts--><script src="/pluginsSrc/vanilla-lazyload/dist/lazyload.iife.min.js?v=19.1.3"></script><script defer src="/pluginsSrc/node-snackbar/dist/snackbar.min.js?v=0.1.16"></script><script src="/pluginsSrc/medium-zoom/dist/medium-zoom.min.js?v=1.1.0"></script><!-- Music player scripts--><!-- Cover color processing scripts--><script>window.paceOptions = {
+  restartOnPushState: false
+}
+
+Solitude.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+</script><script src="/pluginsSrc/pace-js/pace.min.js?v=1.2.4"></script><!-- Search functionality--><!-- Main module dynamically imports enabled first-party features.--><script type="module" src="/js/main.js?v=4.0.0"></script><div class="js-pjax"></div></div><!-- pjax--><script>function initPjax() {
+    if (typeof Pjax === 'undefined') {
+        setTimeout(initPjax, 100);
+        return;
+    }
+
+    const instance = new Pjax({
+        elements: 'a:not([target="_blank"])',
+        selectors: ["title","#body-wrap","#site-config","meta[name=\"description\"]",".js-pjax","meta[property^=\"og:\"]","#config-diff",".rs_show",".rs_hide"],
+        cacheBust: false,
+        analytics: false,
+        scrollRestoration: false
+    })
+
+    Solitude.pjax = instance;
+
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+        const newScript = document.createElement('script')
+        const content = item.text || item.textContent || item.innerHTML || ""
+        Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+        newScript.appendChild(document.createTextNode(content))
+        item.parentNode.replaceChild(newScript, item)
+    })
+
+    document.addEventListener('pjax:send', () => {
+        document.dispatchEvent(new CustomEvent('solitude:beforeNavigate'))
+        Solitude.disposePage?.()
+        Object.values(window.globalFn?.pjax || {}).forEach(dispose => dispose())
+        if (window.globalFn) window.globalFn.pjax = {}
+    })
+
+    document.addEventListener('pjax:complete', async () => {
+        await Solitude.refresh()
+
+        document.querySelectorAll('script[data-pjax]').forEach(item => {
+            const newScript = document.createElement('script')
+            const content = item.text || item.textContent || item.innerHTML || ""
+            Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+            newScript.appendChild(document.createTextNode(content))
+            item.parentNode.replaceChild(newScript, item)
+        })
+
+        Solitude.config.lazyload.enable && window.lazyLoadInstance?.update()
+        document.dispatchEvent(new CustomEvent('solitude:afterNavigate', {
+            detail: {page: Solitude.page}
+        }))
+
+    })
+
+    document.addEventListener('pjax:error', (e) => {
+        if (e.request.status === 404) {
+            Solitude.navigate('/404.html')
+        }
+    })
+}
+
+// 初始化 Pjax
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPjax);
+} else {
+    initPjax();
+}</script><!-- google adsense--><div id="local-search"><div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="local-search-title"><nav class="search-nav"><span class="search-dialog-title" id="local-search-title">搜索</span><button class="search-close-button" type="button" aria-label="关闭搜索"><i class="solitude fas fa-xmark"></i></button></nav><div class="search-wrap"><div class="search-box"><input class="search-box-input" id="search-input" type="search" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="输入关键词快速查找" aria-label="输入关键词快速查找"></div><div id="search-suggestions" aria-label="热门搜索"></div><ul id="search-results" hidden></ul><div id="search-pagination"></div><div id="search-tips"></div></div></div><div id="search-mask"></div></div><script defer src="/js/doraemon.js?v=cd34010a"></script></body></html>
