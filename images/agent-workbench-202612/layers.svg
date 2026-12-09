@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title">
+<title id="title">AI 编码生态分层示意图</title><rect width="1400" height="760" rx="28" fill="#f4f7fb"/>
+<text x="700" y="72" text-anchor="middle" fill="#142338" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="37" font-weight="700">从模型到多 Agent 工作台：四个不同层次</text>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="170" y="124" width="1060" height="112" rx="20" fill="#e0edff" stroke="#3979cb" stroke-width="2"/><text x="220" y="168" fill="#1d4e89" font-size="25" font-weight="700">① 模型 Model</text><text x="220" y="208" fill="#27415f" font-size="22">GPT · Claude · Gemini · DeepSeek 等：负责理解与生成</text>
+<path d="M700 238v36m-10-12 10 12 10-12" stroke="#667b95" stroke-width="4" fill="none"/>
+<rect x="170" y="284" width="1060" height="112" rx="20" fill="#dcf7eb" stroke="#15966b" stroke-width="2"/><text x="220" y="328" fill="#08734f" font-size="25" font-weight="700">② 编码 Agent / Harness</text><text x="220" y="368" fill="#24483c" font-size="22">Claude Code · Codex · OpenCode 等：读文件、改代码、跑命令</text>
+<path d="M700 398v36m-10-12 10 12 10-12" stroke="#667b95" stroke-width="4" fill="none"/>
+<rect x="170" y="444" width="1060" height="112" rx="20" fill="#f1e9ff" stroke="#8b5bd1" stroke-width="2"/><text x="220" y="488" fill="#6433a9" font-size="25" font-weight="700">③ 多 Agent 工作台 / ADE</text><text x="220" y="528" fill="#493568" font-size="22">Orca · T3 Code · Paseo · Traycer · Emdash：管理多个 Agent 和工作区</text>
+<path d="M700 558v36m-10-12 10 12 10-12" stroke="#667b95" stroke-width="4" fill="none"/>
+<rect x="170" y="604" width="1060" height="112" rx="20" fill="#fff1df" stroke="#d88a2b" stroke-width="2"/><text x="220" y="648" fill="#9b570b" font-size="25" font-weight="700">④ 编排平台 / 软件工厂</text><text x="220" y="688" fill="#604b33" font-size="22">Gas City 等：任务图、依赖、持久状态、自动重试和工作流</text>
+</g></svg>
