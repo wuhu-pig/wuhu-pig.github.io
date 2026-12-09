@@ -6,7 +6,7 @@
   <link href="https://wuhu-pig.github.io/atom.xml" rel="self"/>
   
   <link href="https://wuhu-pig.github.io/"/>
-  <updated>2026-11-01T14:10:00.000Z</updated>
+  <updated>2026-12-09T13:56:00.000Z</updated>
   <id>https://wuhu-pig.github.io/</id>
   
   <author>
@@ -16,6 +16,15 @@
   
   <generator uri="https://hexo.io/">Hexo</generator>
   
+  <entry>
+    <title>多 Agent 编码工作台怎么选？Orca、T3 Code、Paseo、Traycer 等工具科普与选型指南</title>
+    <link href="https://wuhu-pig.github.io/2026/12/09/%E5%A4%9AAgent%E7%BC%96%E7%A0%81%E5%B7%A5%E4%BD%9C%E5%8F%B0%E7%A7%91%E6%99%AE%E4%B8%8E%E9%80%89%E5%9E%8B%E6%8C%87%E5%8D%97/"/>
+    <id>https://wuhu-pig.github.io/2026/12/09/%E5%A4%9AAgent%E7%BC%96%E7%A0%81%E5%B7%A5%E4%BD%9C%E5%8F%B0%E7%A7%91%E6%99%AE%E4%B8%8E%E9%80%89%E5%9E%8B%E6%8C%87%E5%8D%97/</id>
+    <published>2026-12-09T13:56:00.000Z</published>
+    <updated>2026-12-09T13:56:00.000Z</updated>
+    <summary type="html"><![CDATA[<p>介绍多 Agent 编码工作台的基本概念、协作方式和选型方法。比较 Orca、T3 Code、Paseo、Traycer、Emdash Classic 与 Gas City，并分别讨论 Windows、VS Code、Visual Studio、Debian、VPS 等环境。</p><p><a href="/2026/12/09/%E5%A4%9AAgent%E7%BC%96%E7%A0%81%E5%B7%A5%E4%BD%9C%E5%8F%B0%E7%A7%91%E6%99%AE%E4%B8%8E%E9%80%89%E5%9E%8B%E6%8C%87%E5%8D%97/">阅读全文：多 Agent 编码工作台怎么选？Orca、T3 Code、Paseo、Traycer 等工具科普与选型指南</a></p>]]></summary>
+    <content type="html"><![CDATA[<p>介绍多 Agent 编码工作台的基本概念、协作方式和选型方法。比较 Orca、T3 Code、Paseo、Traycer、Emdash Classic 与 Gas City，并分别讨论 Windows、VS Code、Visual Studio、Debian、VPS 等环境。</p><p><a href="/2026/12/09/%E5%A4%9AAgent%E7%BC%96%E7%A0%81%E5%B7%A5%E4%BD%9C%E5%8F%B0%E7%A7%91%E6%99%AE%E4%B8%8E%E9%80%89%E5%9E%8B%E6%8C%87%E5%8D%97/">阅读全文：多 Agent 编码工作台怎么选？Orca、T3 Code、Paseo、Traycer 等工具科普与选型指南</a></p>]]></content>
+  </entry>
   <entry>
     <title>死区与死区补偿：每个开关周期到底补了什么（10 张图解）</title>
     <link href="https://wuhu-pig.github.io/2026/11/01/%E6%AD%BB%E5%8C%BA%E4%B8%8E%E6%AD%BB%E5%8C%BA%E8%A1%A5%E5%81%BF/"/>
