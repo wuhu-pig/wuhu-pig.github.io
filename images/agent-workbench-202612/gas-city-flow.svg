@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" viewBox="0 0 1500 760" role="img" aria-labelledby="title">
+<title id="title">Gas City 软件工厂编排示意</title><rect width="1500" height="760" rx="26" fill="#f6f8fc"/>
+<text x="750" y="70" text-anchor="middle" fill="#17283c" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="38" font-weight="700">Gas City：把开发方法变成可重复执行的任务图</text>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="80" y="170" width="270" height="150" rx="20" fill="#e6efff" stroke="#4d85ce" stroke-width="2"/><text x="215" y="224" text-anchor="middle" fill="#1e4f87" font-size="30" font-weight="700">Formula</text><text x="215" y="268" text-anchor="middle" fill="#415a79" font-size="20">定义工作方法</text>
+<rect x="430" y="170" width="270" height="150" rx="20" fill="#e9e2ff" stroke="#8a68d6" stroke-width="2"/><text x="565" y="224" text-anchor="middle" fill="#5b3a9f" font-size="30" font-weight="700">Beads</text><text x="565" y="268" text-anchor="middle" fill="#594e76" font-size="20">持久化任务和状态</text>
+<rect x="780" y="170" width="270" height="150" rx="20" fill="#e2f6ec" stroke="#35a06f" stroke-width="2"/><text x="915" y="224" text-anchor="middle" fill="#176b47" font-size="30" font-weight="700">Agent Fleet</text><text x="915" y="268" text-anchor="middle" fill="#355d4b" font-size="20">多个 Agent 并行执行</text>
+<rect x="1130" y="170" width="290" height="150" rx="20" fill="#fff1df" stroke="#d28a32" stroke-width="2"/><text x="1275" y="224" text-anchor="middle" fill="#99580f" font-size="30" font-weight="700">Review Gates</text><text x="1275" y="268" text-anchor="middle" fill="#755a37" font-size="20">依赖检查 / 审查门禁</text>
+<g fill="none" stroke="#7589a2" stroke-width="4" stroke-linecap="round"><path d="M350 245h80m-12-10 12 10-12 10"/><path d="M700 245h80m-12-10 12 10-12 10"/><path d="M1050 245h80m-12-10 12 10-12 10"/></g>
+<path d="M1275 320v105H915v55m-10-12 10 12 10-12M915 425H565v55m-10-12 10 12 10-12" fill="none" stroke="#7589a2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="360" y="490" width="410" height="145" rx="20" fill="#fff" stroke="#b7c5d6" stroke-width="2"/><text x="565" y="544" text-anchor="middle" fill="#17283c" font-size="29" font-weight="700">自动恢复与重试</text><text x="565" y="590" text-anchor="middle" fill="#53677e" font-size="20">失败任务保留状态，重新执行</text>
+<rect x="850" y="490" width="410" height="145" rx="20" fill="#17324e"/><text x="1055" y="544" text-anchor="middle" fill="#fff" font-size="29" font-weight="700">Schedule / Events</text><text x="1055" y="590" text-anchor="middle" fill="#dbeafe" font-size="20">按计划或外部事件启动任务</text>
+<text x="750" y="710" text-anchor="middle" fill="#66788f" font-size="20">重点不是多开几个 Agent，而是将执行逻辑、状态、依赖和验收标准持久化</text>
+</g></svg>
